@@ -321,6 +321,7 @@ export function ChantsScreen({ settings }: { settings: Settings }) {
                 currentCount={activeSessionCount}
                 onCountChange={setActiveSessionCount}
                 targetCount={selectedChant.milestone || 108}
+                onTargetChange={(milestone) => chantService.updateMilestone(selectedChant.id, milestone)}
                 onCommit={handleCommitSession}
                 timerSettings={isStopwatch ? { hours: 0, minutes: 0 } : timerSettings}
               >

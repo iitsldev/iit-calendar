@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useAnimation, AnimatePresence } from 'motion/react';
-import { Minus, Plus, Hand, Play, Pause, RotateCcw, Clock, Settings2, X } from 'lucide-react';
+import { Minus, Plus, Hand, Play, Pause, RotateCcw, Clock, Settings2, X, Pencil } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { useI18n } from '../../hooks/useI18n';
 import { Button } from '../Button';
@@ -12,12 +12,28 @@ interface ChantCounterProps {
   onCountChange: (value: number) => void;
   onCommit: (durationMin?: number) => void;
   targetCount: number;
+  /** Called with a new milestone when the user edits it from the counter (#12) */
+  onTargetChange?: (target: number) => void;
   timerSettings: { hours: number; minutes: number };
   children?: React.ReactNode;
 }
 
-export function ChantCounter({ currentCount, onCountChange, onCommit, targetCount, timerSettings, children }: ChantCounterProps) {
+export function ChantCounter({ currentCount, onCountChange, onCommit, targetCount, onTargetChange, timerSettings, children }: ChantCounterProps) {
   const { t } = useI18n();
+
+  const [isEditingTarget, setIsEditingTarget] = useState(false);
+  const [targetDraft, setTargetDraft] = useState('');
+
+  const startEditingTarget = () => {
+    setTargetDraft(String(targetCount));
+    setIsEditingTarget(true);
+  };
+
+  const commitTarget = () => {
+    const value = parseInt(targetDraft, 10);
+    if (value > 0 && value !== targetCount) onTargetChange?.(value);
+    setIsEditingTarget(false);
+  };
   const { timerClaim, claimTimer } = useUI();
   const controls = useAnimation();
 
@@ -278,9 +294,37 @@ export function ChantCounter({ currentCount, onCountChange, onCommit, targetCoun
                 >
                   {currentCount}
                 </div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--text-muted)] mt-1">
-                  {t('chant.ofChants', { count: targetCount })}
-                </p>
+                {isEditingTarget ? (
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    autoFocus
+                    value={targetDraft}
+                    onChange={e => setTargetDraft(e.target.value)}
+                    onBlur={commitTarget}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter') commitTarget();
+                      if (e.key === 'Escape') setIsEditingTarget(false);
+                    }}
+                    aria-label={t('chant.milestone')}
+                    className="mt-1 w-24 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-2 py-1 text-center text-sm font-bold text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+                  />
+                ) : onTargetChange ? (
+                  <button
+                    type="button"
+                    onClick={startEditingTarget}
+                    aria-label={`${t('chant.milestone')}: ${targetCount}`}
+                    className="mt-1 flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.2em] text-[var(--text-muted)] cursor-pointer active:scale-95 transition-transform"
+                  >
+                    {t('chant.ofChants', { count: targetCount })}
+                    <Pencil size={10} />
+                  </button>
+                ) : (
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--text-muted)] mt-1">
+                    {t('chant.ofChants', { count: targetCount })}
+                  </p>
+                )}
               </div>
 
               <button

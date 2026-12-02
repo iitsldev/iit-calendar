@@ -4,6 +4,18 @@ import { Chant, UserChant, ChantSession } from '../types';
 import { UserChantRecord, ChantSessionRecord } from '../db/schema';
 import defaultChants from '../data/chants.json';
 
+// Default chants live in chants.json, not in the user_chants table, so their
+// milestones are kept here when the user changes them (#12)
+const DEFAULT_CHANT_MILESTONES_KEY = 'chant_default_milestones';
+
+function getDefaultChantMilestones(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(DEFAULT_CHANT_MILESTONES_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
 function getLocal<T>(key: string, defaultValue: T): T {
   const data = localStorage.getItem(key);
   return data ? JSON.parse(data) : defaultValue;
@@ -169,6 +181,7 @@ class ChantService {
     const knownChantIds = new Set<string>();
 
     // 1. Default chants from chants.json (not stored in DB)
+    const defaultMilestones = getDefaultChantMilestones();
     const defaultList: UserChant[] = defaultChants.map(c => {
       const chantIdStr = c.id.toString();
       knownChantIds.add(chantIdStr);
@@ -183,7 +196,7 @@ class ChantService {
         totalCount: stats.totalCount,
         lastUsed: stats.lastUsed,
         isCustom: false,
-        milestone: 108
+        milestone: defaultMilestones[chantIdStr] || 108
       };
     });
 
@@ -379,6 +392,13 @@ class ChantService {
 
   async updateMilestone(chantId: string, milestone: number): Promise<void> {
     await this.init();
+    if (defaultChants.some(c => c.id.toString() === chantId)) {
+      const milestones = getDefaultChantMilestones();
+      milestones[chantId] = milestone;
+      localStorage.setItem(DEFAULT_CHANT_MILESTONES_KEY, JSON.stringify(milestones));
+      await this.notifyListeners();
+      return;
+    }
     const nowIso = new Date().toISOString();
     try {
       await db.execute(
