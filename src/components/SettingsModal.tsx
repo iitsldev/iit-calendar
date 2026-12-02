@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Search, Loader2, Download, Upload, Info, Database, Globe, Type, Palette, Sun, Moon, Bell, GraduationCap, RefreshCw, FileText, Calendar, ChevronRight } from 'lucide-react';
+import { MapPin, Search, Loader2, Download, Upload, Info, Database, Globe, Type, Palette, Sun, Moon, Bell, GraduationCap, RefreshCw, FileText, Calendar, ChevronRight, User, Sparkles } from 'lucide-react';
 import { Modal } from './Modal';
 import { Settings } from '../types';
 import { useI18n } from '../hooks/useI18n';
+import { useUI } from '../UIContext';
 import { cn } from '../lib/utils';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
@@ -19,7 +20,7 @@ import { chantService } from '../services/ChantService';
 import { studyDbService } from '../services/StudyDbService';
 import packageJson from '../../package.json';
 
-const UI_LANGUAGES = [
+export const UI_LANGUAGES = [
   { value: 'en', label: 'English', lang: 'en', fontClass: 'lang-ui-en', fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif" },
   { value: 'vi', label: 'Tiếng Việt', lang: 'vi', fontClass: 'lang-ui-vi', fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif" },
   { value: 'th', label: 'ไทย', lang: 'th', fontClass: 'lang-ui-th', fontFamily: "'Noto Sans Thai', 'thai', sans-serif" },
@@ -29,7 +30,7 @@ const UI_LANGUAGES = [
   { value: 'lo', label: 'ລາວ', lang: 'lo', fontClass: 'lang-ui-lo', fontFamily: "'lao-ui', 'lao', sans-serif" },
 ] as const;
 
-const PALI_SCRIPTS = [
+export const PALI_SCRIPTS = [
   { value: 'roman', label: 'Roman', lang: 'en', fontClass: 'script-font-roman', fontFamily: "'roman', 'Noto Serif', serif" },
   { value: 'sinhala', label: 'සිංහල', lang: 'si', fontClass: 'script-font-sinhala', fontFamily: "'sinhala', 'Noto Serif Sinhala', serif" },
   { value: 'burmese', label: 'မြန်မာ', lang: 'my', fontClass: 'script-font-burmese', fontFamily: "'myanmar', 'Pyidaungsu', serif" },
@@ -64,6 +65,7 @@ export function SettingsModal({
   onGetLocation: () => void;
 }) {
   const { t, language } = useI18n();
+  const { setShowOnboarding } = useUI();
   const [addressSearch, setAddressSearch] = React.useState('');
   const [isSearching, setIsSearching] = React.useState(false);
   const [isGettingLocation, setIsGettingLocation] = React.useState(false);
@@ -218,6 +220,33 @@ export function SettingsModal({
         className="h-[85vh] max-h-[85vh] px-6 sm:px-8 py-6"
       >
         <div className="flex-1 overflow-y-auto space-y-6 px-0 pr-1">
+
+                {/* Setup Wizard / Onboarding */}
+                <section className="p-4 rounded-3xl border bg-[var(--bg-card-alt)] flex items-center justify-between gap-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="space-y-0.5">
+                    <div className="text-xs font-bold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+                      <Sparkles size={14} className="text-[var(--accent)]" />
+                      <span>Onboarding Setup Wizard</span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      Re-run the step-by-step onboarding guide to configure languages, colors, location, and role.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      onClose();
+                      setShowOnboarding(true);
+                    }}
+                    className="shrink-0 px-3.5 py-2 rounded-2xl text-[11px] font-bold flex items-center gap-1.5 transition-all active:scale-95 text-white"
+                    style={{
+                      backgroundColor: 'var(--accent)',
+                      boxShadow: '0 2px 8px var(--accent-ring)'
+                    }}
+                  >
+                    <span>Launch</span>
+                    <ChevronRight size={13} />
+                  </button>
+                </section>
 
                 {/* Backup & Restore Section */}
                 <section className="space-y-3 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -541,23 +570,74 @@ export function SettingsModal({
                   </div>
                 </section>
 
-                {/* 3.6 IIT Student Mode */}
-                <section className="space-y-3 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <SectionLabel icon={GraduationCap}>IIT Student Mode</SectionLabel>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="space-y-0.5">
-                      <div className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
-                        {t('settings.iitStudent')}
-                      </div>
-                      <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                        Enables student-specific event details, schedules, and custom features for IIT students.
-                      </p>
-                    </div>
-                    <Toggle
-                      value={settings.isIITStudent !== false}
-                      onToggle={() => onUpdate({ ...settings, isIITStudent: settings.isIITStudent === false ? true : false })}
-                    />
+                {/* 3.6 Practice Path & IIT Student Mode */}
+                <section className="space-y-4 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <SectionLabel icon={User}>Practice Path & Role</SectionLabel>
+                  
+                  {/* Role Selector: Lay vs Monk */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onUpdate({ ...settings, userRole: 'lay', isIITStudent: false })}
+                      className="px-3 py-2.5 rounded-2xl text-xs font-bold transition-all text-center"
+                      style={
+                        settings.userRole !== 'monk'
+                          ? {
+                              backgroundColor: 'var(--accent)',
+                              color: '#fff',
+                              boxShadow: '0 4px 12px var(--accent-ring)',
+                            }
+                          : {
+                              backgroundColor: 'var(--bg-card)',
+                              color: 'var(--text-secondary)',
+                              border: '1px solid var(--border-base)',
+                            }
+                      }
+                    >
+                      👤 Lay Practitioner
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onUpdate({ ...settings, userRole: 'monk' })}
+                      className="px-3 py-2.5 rounded-2xl text-xs font-bold transition-all text-center"
+                      style={
+                        settings.userRole === 'monk'
+                          ? {
+                              backgroundColor: 'var(--accent)',
+                              color: '#fff',
+                              boxShadow: '0 4px 12px var(--accent-ring)',
+                            }
+                          : {
+                              backgroundColor: 'var(--bg-card)',
+                              color: 'var(--text-secondary)',
+                              border: '1px solid var(--border-base)',
+                            }
+                      }
+                    >
+                      🪷 Monastic (Saṅgha)
+                    </button>
                   </div>
+
+                  {/* If Monk: Show IIT Student Mode Toggle */}
+                  {settings.userRole === 'monk' && (
+                    <div className="pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="space-y-0.5">
+                          <div className="text-xs font-bold flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                            <GraduationCap size={14} className="text-[var(--accent)]" />
+                            <span>IIT Student / Resident Monastic</span>
+                          </div>
+                          <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                            Enables IIT curriculum events, recitation syllabus tracking, and monastic academic schedules.
+                          </p>
+                        </div>
+                        <Toggle
+                          value={settings.isIITStudent !== false}
+                          onToggle={() => onUpdate({ ...settings, isIITStudent: settings.isIITStudent === false ? true : false })}
+                        />
+                      </div>
+                    </div>
+                  )}
                 </section>
 
                 {/* 4. Tradition */}
@@ -738,6 +818,21 @@ export function SettingsModal({
                 {/* Legal & Information */}
                 <section className="space-y-3 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
                   <SectionLabel icon={FileText}>{t('settings.legal.title')}</SectionLabel>
+
+                  <div className="flex items-center justify-between px-4 py-3 rounded-2xl border bg-[var(--bg-card)]" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <div className="pr-3">
+                      <span className="text-xs font-bold block" style={{ color: 'var(--text-primary)' }}>
+                        {t('settings.legal.analyticsLabel') || 'Share Anonymous Analytics'}
+                      </span>
+                      <span className="text-[11px] block leading-snug" style={{ color: 'var(--text-muted)' }}>
+                        {t('settings.legal.analyticsDesc') || 'Help improve Sati with anonymous usage and crash data. No personal data is collected.'}
+                      </span>
+                    </div>
+                    <Toggle
+                      value={settings.analyticsConsent === true}
+                      onToggle={() => onUpdate({ ...settings, analyticsConsent: !settings.analyticsConsent })}
+                    />
+                  </div>
 
                   <button
                     onClick={() => setShowLegal(true)}

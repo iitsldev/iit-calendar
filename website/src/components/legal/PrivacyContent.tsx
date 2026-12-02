@@ -31,7 +31,8 @@ export function PrivacyContent() {
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li><strong>No Account Registration:</strong> You are not required to create an account, register an email address, or provide any personal details to use the App.</li>
-          <li><strong>No Analytics or Tracking:</strong> We do not use third-party analytics platforms, user tracking tools, behavioral profiling, or advertising networks.</li>
+          <li><strong>No Third-Party Tracking or Profiling:</strong> We do not use third-party advertising networks, cross-site trackers, cookies, or behavioral profiling.</li>
+          <li><strong>Optional First-Party Analytics (Opt-In Only):</strong> Disabled by default. Only if you explicitly consent during onboarding or in Settings, Sati uses self-hosted, first-party <strong>Umami</strong> analytics to collect anonymous, aggregated feature usage and crash diagnostics. No personal details, location coordinates, or meditation/practice logs are ever included, and you can withdraw consent anytime in Settings.</li>
           <li><strong>No Cloud Syncing of Personal Activity:</strong> Your meditation sessions, chant bookmarks, notes, and usage history remain strictly on your device.</li>
         </ul>
       </section>

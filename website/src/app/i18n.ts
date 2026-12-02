@@ -158,7 +158,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, LandingTranslation> = {
       },
       privacy: {
         title: '100% Offline & Private',
-        desc: 'Zero user accounts, no telemetry, zero cloud tracking. Completely private on-device.',
+        desc: 'Zero user accounts, zero cloud tracking, optional opt-in anonymous diagnostics only. Private on-device.',
       },
     },
     pills: {
@@ -265,7 +265,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, LandingTranslation> = {
       },
       privacy: {
         title: '100% නොබැඳි හා පෞද්ගලික',
-        desc: 'කිසිදු පරිශීලක ගිණුමක්, දත්ත රැස් කිරීමක් හෝ දැන්වීම් නැත. සම්පූර්ණයෙන්ම උපාංගය තුළ පමණි.',
+        desc: 'පරිශීලක ගිණුම් හෝ දැන්වීම් නැත. සම්පූර්ණයෙන්ම උපාංගය තුළ (අනුමත කළහොත් පමණක් නිර්නාමික දෝෂ දත්ත).',
       },
     },
     pills: {
@@ -372,7 +372,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, LandingTranslation> = {
       },
       privacy: {
         title: '၁၀၀% လုံခြုံစိတ်ချ အော့ဖ်လိုင်း',
-        desc: 'အကောင့်ဖွင့်ရန်မလို၊ အချက်အလက်ရယူခြင်းမရှိ၊ ဖုန်းတွင်း၌သာ လုံခြုံစွာ သုံးနိုင်ခြင်း။',
+        desc: 'အကောင့်ဖွင့်ရန်မလို၊ ကိုယ်ရေးဒေတာ မစုဆောင်းပါ။ သဘောတူမှသာ အမည်မသိ အသုံးပြုမှုဒေတာ ပေးပို့ပါသည်။',
       },
     },
     pills: {
@@ -479,7 +479,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, LandingTranslation> = {
       },
       privacy: {
         title: 'ออฟไลน์และเป็นส่วนตัว 100%',
-        desc: 'ไม่มีการสร้างบัญชี ไม่มีการเก็บข้อมูลสถิติ ปลอดภัยและทำงานภายในอุปกรณ์ทั้งหมด.',
+        desc: 'ไม่มีการสร้างบัญชี ไม่ติดตามข้อมูลส่วนตัว ปลอดภัยบนอุปกรณ์ (สถิติแบบไม่ระบุตัวตนเฉพาะเมื่อยินยอม).',
       },
     },
     pills: {
@@ -586,7 +586,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, LandingTranslation> = {
       },
       privacy: {
         title: '100% Ngoại tuyến & Riêng tư',
-        desc: 'Không cần tài khoản, không theo dõi từ xa, không máy chủ đám mây. Hoàn toàn riêng tư.',
+        desc: 'Không cần tài khoản, không theo dõi cá nhân, chỉ gửi thống kê ẩn danh khi bạn đồng ý. Riêng tư trên thiết bị.',
       },
     },
     pills: {
@@ -693,7 +693,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, LandingTranslation> = {
       },
       privacy: {
         title: 'ក្រៅបណ្តាញ និងឯកជនភាព ១០០%',
-        desc: 'គ្មានគណនីប្រើប្រាស់ គ្មានការប្រមូលទិន្នន័យ ដំណើរការក្នុងទូរសព្ទរបស់អ្នកទាំងស្រុង។',
+        desc: 'គ្មានគណនីប្រើប្រាស់ គ្មានការតាមដានផ្ទាល់ខ្លួន ដំណើរការក្នុងទូរសព្ទរបស់អ្នក (ទិន្នន័យអនាមិកតែពេលយល់ព្រមប៉ុណ្ណោះ)។',
       },
     },
     pills: {
@@ -800,7 +800,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, LandingTranslation> = {
       },
       privacy: {
         title: 'ອອບລາຍ ແລະ ຄວາມເປັນສ່ວນຕົວ 100%',
-        desc: 'ບໍ່ມີການສ້າງບັນຊີ ບໍ່ມີການເກັບຂໍ້ມູນ ສະຖິຕິ ປອດໄພ ແລະ ເຮັດວຽກພາຍໃນອຸປະກອນທັງໝົດ.',
+        desc: 'ບໍ່ມີການສ້າງບັນຊີ ບໍ່ຕິດຕາມຂໍ້ມູນສ່ວນຕົວ ປອດໄພໃນອຸປະກອນ (ຂໍ້ມູນສະຖິຕິບໍ່ລະບຸຕົວຕົນສະເພາະເມື່ອຍິນຍອມ).',
       },
     },
     pills: {

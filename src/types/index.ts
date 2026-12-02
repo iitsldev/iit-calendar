@@ -2,6 +2,7 @@ export type CalendarType = 'myanmar' | 'thai' | 'srilanka' | 'lunar';
 export type PaliScript = 'roman' | 'sinhala' | 'burmese' | 'thai' | 'devanagari' | 'lao' | 'khmer' | 'bengali' | 'gurmukhi' | 'gujarati' | 'telugu' | 'kannada' | 'malayalam' | 'taitham' | 'brahmi' | 'tibetan' | 'cyrillic' | 'assamese';
 export type ThemeColor = 'saffron' | 'indigo' | 'emerald' | 'rose' | 'slate';
 export type FontSize = number;
+export type UserRole = 'lay' | 'monk';
 
 export interface Settings {
   calendarType: CalendarType;
@@ -22,7 +23,10 @@ export interface Settings {
   noonVoiceAlert?: boolean;
   dawnBell: boolean;
   syncToFirebase: boolean;
+  userRole?: UserRole;
   isIITStudent?: boolean;
+  hasCompletedOnboarding?: boolean;
+  analyticsConsent?: boolean;
   calendarCardOrder?: string[];
   updateChannel?: 'stable' | 'dev';
 }

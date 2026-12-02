@@ -119,6 +119,10 @@
       "my": "မြန်မာ",
       "km": "ខ្មែរ",
       "lo": "ລາວ"
+    },
+    "legal": {
+      "analyticsLabel": "Chia sẻ dữ liệu phân tích ẩn danh",
+      "analyticsDesc": "Giúp cải thiện Sati bằng dữ liệu sử dụng và lỗi ẩn danh. Không thu thập dữ liệu cá nhân."
     }
   },
   "sun": {
@@ -286,5 +290,186 @@
     "thursday": "Thứ Năm",
     "friday": "Thứ Sáu",
     "verses": "Những Bài Kệ"
+  },
+  "onboarding": {
+    "continueBtn": "Tiếp tục",
+    "backBtn": "Quay lại",
+    "skipBtn": "Bỏ qua",
+    "enterSatiBtn": "Bắt đầu với Sati",
+    "selectedLabel": "Đã chọn",
+    "steps": {
+      "language": "Ngôn ngữ",
+      "script": "Kiểu chữ Pāli",
+      "theme": "Giao diện",
+      "location": "Vị trí",
+      "identity": "Con đường tu tập",
+      "calendar": "Lịch",
+      "ready": "Hoàn tất"
+    },
+    "welcome": {
+      "instituteName": "Viện Theravāda Quốc tế (IIT)",
+      "title": "Chào mừng bạn đến với Sati",
+      "subtitle": "Lịch Phật giáo Nguyên thủy & Bạn đồng hành tu tập IIT",
+      "intro": "Vui lòng chọn ngôn ngữ giao diện của bạn để cá nhân hóa trải nghiệm.",
+      "selectLanguageLabel": "Chọn ngôn ngữ"
+    },
+    "scriptStep": {
+      "title": "Kiểu chữ Pāli",
+      "intro": "Chọn kiểu chữ hiển thị cho các bản kinh văn Pāli, kệ ngôn và bài tụng niệm.",
+      "popularLabel": "Các kiểu chữ Pāli phổ biến",
+      "allScriptsLabel": "Chọn kiểu chữ Pāli (18 kiểu có sẵn)",
+      "verseHeading": "Lời Phật dạy (Pháp Cú 183)",
+      "verseSource": "Kinh Pháp Cú 183 (Phẩm Phật)",
+      "verseTranslation": "Không làm các điều ác, nguyện làm các điều lành, giữ tâm ý thanh tịnh, đó là lời chư Phật dạy."
+    },
+    "themeStep": {
+      "title": "Chủ đề màu sắc & Giao diện",
+      "intro": "Chọn một chủ đề màu sắc thanh tịnh và chế độ hiển thị phù hợp với không gian thiền tập của bạn.",
+      "appearanceLabel": "Chế độ hiển thị",
+      "lightModeDesc": "Chế độ giấy sáng thanh nhã cho ban ngày",
+      "darkModeDesc": "Chế độ bóng đêm dịu mắt cho ban đêm",
+      "lightBtn": "Sáng",
+      "darkBtn": "Tối",
+      "selectThemeLabel": "Chọn chủ đề màu sắc",
+      "themes": {
+        "saffron": {
+          "name": "Vàng cà-sa (Saffron)",
+          "desc": "Sắc y huỳnh hoại & ánh bình minh thanh tịnh"
+        },
+        "indigo": {
+          "name": "Lam tịch tĩnh (Indigo)",
+          "desc": "Tĩnh lặng sâu xa & bầu trời đêm thiền định"
+        },
+        "emerald": {
+          "name": "Xanh rừng thiền (Emerald)",
+          "desc": "Tu viện trong rừng & bóng mát cội Bồ-đề"
+        },
+        "rose": {
+          "name": "Sen hồng từ bi (Rose)",
+          "desc": "Đóa hoa sen nở ngát hương từ bi"
+        },
+        "slate": {
+          "name": "Xám đá non cao (Slate)",
+          "desc": "Thạch động tu viện & vách đá kiên cố"
+        }
+      }
+    },
+    "locationStep": {
+      "title": "Vị trí & Giờ thiên văn",
+      "intro": "Thời điểm rạng đông (Aruṇodaya) và chính ngọ (Majjhantika) trong Luật tạng phụ thuộc chính xác vào tọa độ địa lý của bạn.",
+      "detectGpsBtn": "Sử dụng vị trí GPS hiện tại",
+      "detectingGps": "Đang định vị tọa độ GPS...",
+      "gpsSuccess": "Đã lấy tọa độ GPS thành công",
+      "gpsError": "Không thể lấy vị trí GPS. Vui lòng sử dụng ô tìm kiếm.",
+      "searchLabel": "Hoặc tìm kiếm Thành phố / Tu viện",
+      "searchPlaceholder": "Ví dụ: Hà Nội, TP.HCM, Colombo, Bangkok...",
+      "searchBtn": "Tìm kiếm",
+      "searchingBtn": "Đang tìm...",
+      "notFound": "Không tìm thấy vị trí. Vui lòng thử từ khóa khác.",
+      "presetsLabel": "Các tu viện & thánh tích Phật giáo",
+      "solarTimes": {
+        "dawn": "Rạng đông (Aruṇodaya)",
+        "solarNoon": "Chính ngọ (Hạn phi thời)",
+        "sunrise": "Mặt trời mọc",
+        "sunset": "Mặt trời lặn"
+      }
+    },
+    "practiceStep": {
+      "title": "Con đường tu tập & Giới phẩm",
+      "intro": "Tùy chỉnh lịch, thông báo Luật tạng và thời khóa biểu phù hợp với đời sống tu tập của bạn.",
+      "lay": {
+        "title": "Cư sĩ tại gia",
+        "pali": "Ưu-bà-tắc / Ưu-bà-di",
+        "desc": "Dành cho Phật tử thực hành Giáo pháp. Thiết kế cho việc theo dõi thiền tập hàng ngày, kinh tụng và giữ 5/8 giới ngày trăng Uposatha."
+      },
+      "monk": {
+        "title": "Tu sĩ",
+        "pali": "Tỳ-khưu / Tỳ-khưu-ni / Sa-di / Sa-di-ni",
+        "desc": "Dành cho thành viên xuất gia trong Tăng đoàn. Kích hoạt ngày tụng Giới bổn (Pātimokkha), ranh giới giờ ngọ trai và ranh giới rạng đông thiên văn (Aruṇodaya)."
+      },
+      "iitStudentQuestion": {
+        "title": "Quý sư có phải là học tăng hoặc cư trú tại IIT không?",
+        "desc": "Học tăng IIT (Viện Theravada Quốc tế) sẽ nhận được thời khóa biểu học thuật, lịch thi và các sự kiện tu viện.",
+        "yesTitle": "Vâng, là học tăng / thường trú IIT",
+        "yesDesc": "Theo dõi trọn vẹn chương trình học và tụng đọc",
+        "noTitle": "Không, thuộc tu viện / truyền thống khác",
+        "noDesc": "Lịch Luật tạng Theravāda thông thường"
+      },
+      "audioAlerts": {
+        "title": "Chuông báo giờ chính ngọ và rạng đông",
+        "desc": "Chuông tự động nhắc nhở trước giờ chính ngọ (phi thời) và vào thời điểm rạng đông thiên văn.",
+        "enabled": "Bật",
+        "disabled": "Tắt"
+      }
+    },
+    "calendarStep": {
+      "title": "Truyền thống lịch",
+      "intro": "Chọn truyền thống tính lịch âm mà tu viện hoặc quốc gia của bạn đang theo.",
+      "styles": {
+        "srilanka": {
+          "name": "Truyền thống Sri Lanka",
+          "origin": "Sri Lanka & IIT",
+          "desc": "Lịch Uposatha truyền thống dựa trên cách tính Phật lịch Sri Lanka.",
+          "sample": "Ngày Rằm Uposatha (Poya)",
+          "samplePali": "Pasalosvaka Poya"
+        },
+        "thai": {
+          "name": "Truyền thống Thái Lan",
+          "origin": "Dhammayut & Mahanikaya",
+          "desc": "Lịch âm truyền thống thiền rừng Thái Lan tính theo ngày 15-Kham và 8-Kham.",
+          "sample": "Uposatha Rằm 15-Kham",
+          "samplePali": "Upasatha Khun 15 Kham"
+        },
+        "myanmar": {
+          "name": "Truyền thống Myanmar",
+          "origin": "Myanmar / Miến Điện",
+          "desc": "Cách tính lịch âm Thandeikta truyền thống của Miến Điện với các tháng nhuận Watat.",
+          "sample": "Ngày Rằm tháng Tazaungmon",
+          "samplePali": "La-Pyae Uposatha"
+        },
+        "lunar": {
+          "name": "Lịch âm thiên văn",
+          "origin": "Thiên văn học quốc tế",
+          "desc": "Tính toán thiên văn thuần túy khớp với góc hội tụ giữa mặt trăng và mặt trời.",
+          "sample": "Thời điểm trăng tròn thiên văn",
+          "samplePali": "Puṇṇamī Uposatha"
+        }
+      },
+      "previewTitle": "Xem trước kiểu lịch",
+      "eraLabel": "Phật lịch (P.L.)",
+      "samplePrefix": "Ví dụ:"
+    },
+    "readyStep": {
+      "title": "Đã thiết lập xong!",
+      "intro": "Lịch Phật giáo và không gian tu tập cá nhân của bạn đã sẵn sàng.",
+      "labels": {
+        "language": "Ngôn ngữ",
+        "paliScript": "Kiểu chữ Pāli",
+        "theme": "Giao diện",
+        "location": "Vị trí",
+        "practicePath": "Con đường tu tập",
+        "calendar": "Lịch"
+      },
+      "roles": {
+        "monkIIT": "Xuất gia (Học tăng IIT)",
+        "monkGeneral": "Xuất gia (Chung)",
+        "lay": "Cư sĩ tại gia"
+      },
+      "modes": {
+        "light": "Sáng",
+        "dark": "Tối"
+      },
+      "blessingVerse": "Appamādena sampādetha",
+      "blessingMeaning": "Hãy tinh tấn nỗ lực với chánh niệm để đạt đến sự giải thoát hoàn toàn."
+    },
+    "analyticsStep": {
+      "title": "Chung tay cải thiện Sati",
+      "intro": "Chia sẻ dữ liệu sử dụng ẩn danh để giúp chúng tôi hoàn thiện ứng dụng cho mọi người.",
+      "point1": "Chỉ thu thập mức độ dùng tính năng và báo cáo lỗi ẩn danh",
+      "point2": "Không bao giờ thu thập thông tin cá nhân, vị trí hay nhật ký tu tập",
+      "point3": "Bạn có thể thay đổi tùy chọn này bất kỳ lúc nào trong Cài đặt",
+      "allowBtn": "Đồng ý & Bắt đầu",
+      "declineBtn": "Không, Bắt đầu ngay"
+    }
   }
 }

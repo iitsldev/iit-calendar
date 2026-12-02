@@ -7,7 +7,7 @@ import SiteFooter from '../SiteFooter';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'Privacy Policy for Sati, published by International Institute of Theravada. 100% offline, free, and privacy-first. We do not collect, store, or transmit any personal data.',
+    'Privacy Policy for Sati, published by International Institute of Theravada. 100% offline-first and privacy-first. We do not collect personal data; anonymous diagnostics are strictly opt-in.',
   alternates: {
     canonical: '/privacy',
   },

@@ -61,7 +61,7 @@ export function TermsContent() {
           3. Privacy & Data Protection
         </h2>
         <p className="leading-relaxed">
-          We hold privacy as a core principle. Sati is built offline-first: we do not collect personal data, track user behavior, or transmit user activity to remote servers. All astronomical calculations (such as sunrise and solar noon) are processed locally on your device. Please review our Privacy Policy for full details.
+          We hold privacy as a core principle. Sati is built offline-first: we do not collect personal data, track user behavior across apps or websites, or sync your practice logs to remote servers. All astronomical calculations (such as sunrise and solar noon) are processed locally on your device. Anonymous usage diagnostics via first-party Umami are strictly opt-in and can be toggled anytime in Settings. Please review our Privacy Policy for full details.
         </p>
       </section>
 

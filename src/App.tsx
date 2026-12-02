@@ -19,6 +19,7 @@ import { Settings, CalendarType } from './types';
 import { useI18n } from './hooks/useI18n';
 import { useWidgetSync } from './hooks/useWidgetSync';
 import { SettingsModal } from './components/SettingsModal';
+import { OnboardingModal } from './components/onboarding/OnboardingModal';
 import { CalendarScreen } from './screens/CalendarScreen';
 import { MeditationScreen } from './screens/MeditationScreen';
 import { ChantsScreen } from './screens/ChantsScreen';
@@ -55,7 +56,10 @@ export default function App() {
         fontSize: 16,
         solarNoonBell: false,
         dawnBell: false,
+        userRole: 'monk',
         isIITStudent: true,
+        hasCompletedOnboarding: false,
+        analyticsConsent: false,
         updateChannel: 'stable',
         ...parsed
       };
@@ -72,7 +76,10 @@ export default function App() {
       fontSize: 16,
       solarNoonBell: false,
       dawnBell: false,
+      userRole: 'monk',
       isIITStudent: true,
+      hasCompletedOnboarding: false,
+      analyticsConsent: false,
       updateChannel: 'stable',
     };
   });
@@ -167,7 +174,7 @@ export default function App() {
     }
     return 'calendar';
   });
-  const { showSettings, setShowSettings } = useUI();
+  const { showSettings, setShowSettings, showOnboarding, setShowOnboarding } = useUI();
 
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
@@ -248,6 +255,15 @@ export default function App() {
         settings={settings}
         onUpdate={setSettings}
         onGetLocation={getCurrentLocation}
+      />
+
+      <OnboardingModal
+        show={showOnboarding}
+        onClose={() => setShowOnboarding(false)}
+        settings={settings}
+        onSave={(newSettings) => {
+          setSettings(newSettings);
+        }}
       />
 
       {/* Progressive Bottom Glassy Blur Gradient */}

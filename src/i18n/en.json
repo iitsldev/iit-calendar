@@ -146,7 +146,9 @@
       "about": "About",
       "attributions": "Attributions",
       "privacy": "Privacy",
-      "eula": "Terms"
+      "eula": "Terms",
+      "analyticsLabel": "Share Anonymous Analytics",
+      "analyticsDesc": "Help improve Sati with anonymous usage and crash data. No personal data is collected."
     }
   },
   "sun": {
@@ -341,5 +343,186 @@
     "thursday": "Thursday",
     "friday": "Friday",
     "verses": "Verses"
+  },
+  "onboarding": {
+    "continueBtn": "Continue",
+    "backBtn": "Back",
+    "skipBtn": "Skip",
+    "enterSatiBtn": "Enter Sati",
+    "selectedLabel": "Selected",
+    "steps": {
+      "language": "Language",
+      "script": "Dhamma Script",
+      "theme": "Theme",
+      "location": "Location",
+      "identity": "Practice Path",
+      "calendar": "Calendar",
+      "ready": "Ready"
+    },
+    "welcome": {
+      "instituteName": "International Institute of Theravāda",
+      "title": "Welcome to Sati",
+      "subtitle": "IIT Theravāda Calendar & Practice Companion",
+      "intro": "Please choose your preferred language to personalize your experience.",
+      "selectLanguageLabel": "Select Language"
+    },
+    "scriptStep": {
+      "title": "Dhamma Text Script",
+      "intro": "Choose the script to display sacred Pāli recitations, verses, and chants.",
+      "popularLabel": "Popular Pāli Scripts",
+      "allScriptsLabel": "Select Pāli Script (18 Available)",
+      "verseHeading": "Buddhist Verse Preview",
+      "verseSource": "Dhammapada 183 (Buddhavagga)",
+      "verseTranslation": "Not to do any evil, to cultivate the wholesome, to purify one's own mind — this is the teaching of the Buddhas."
+    },
+    "themeStep": {
+      "title": "Color Theme & Style",
+      "intro": "Choose a harmonious color theme and appearance mode suited for your contemplation environment.",
+      "appearanceLabel": "Appearance Mode",
+      "lightModeDesc": "Day parchment mode for clarity",
+      "darkModeDesc": "Night obsidian mode for low light",
+      "lightBtn": "Light",
+      "darkBtn": "Dark",
+      "selectThemeLabel": "Select Color Theme",
+      "themes": {
+        "saffron": {
+          "name": "Saffron",
+          "desc": "Monastic robes & serene dawn"
+        },
+        "indigo": {
+          "name": "Indigo",
+          "desc": "Deep tranquility & night sky"
+        },
+        "emerald": {
+          "name": "Emerald",
+          "desc": "Forest monastery & Bodhi leaf"
+        },
+        "rose": {
+          "name": "Rose",
+          "desc": "Compassionate lotus blossom"
+        },
+        "slate": {
+          "name": "Slate",
+          "desc": "Mountain hermitage & calm stone"
+        }
+      }
+    },
+    "locationStep": {
+      "title": "Location & Solar Times",
+      "intro": "Theravāda astronomical dawn (aruṇodaya) and solar noon (majjhantika) depend precisely on your geographic coordinates.",
+      "detectGpsBtn": "Use My Current Location",
+      "detectingGps": "Detecting GPS Coordinates...",
+      "gpsSuccess": "GPS coordinates acquired successfully",
+      "gpsError": "Could not detect GPS location. Please use search.",
+      "searchLabel": "Or Search City or Monastery",
+      "searchPlaceholder": "e.g. Colombo, Kandy, Bangkok, Yangon...",
+      "searchBtn": "Search",
+      "searchingBtn": "Searching...",
+      "notFound": "Location not found. Please try another query.",
+      "presetsLabel": "Quick Monastic & Buddhist Presets",
+      "solarTimes": {
+        "dawn": "Dawn (Aruṇodaya)",
+        "solarNoon": "Solar Noon (Cutoff)",
+        "sunrise": "Sunrise",
+        "sunset": "Sunset"
+      }
+    },
+    "practiceStep": {
+      "title": "Practice Path & Role",
+      "intro": "Tailor the calendar, Vinaya notifications, and schedules for your practice lifestyle.",
+      "lay": {
+        "title": "Lay Practitioner",
+        "pali": "Upāsaka / Upāsikā",
+        "desc": "Practicing follower of the Dhamma. Tailored for daily meditation tracking, chanting books, and 5/8 precept Uposatha moon observances."
+      },
+      "monk": {
+        "title": "Monastic (Saṅgha)",
+        "pali": "Bhikkhu / Bhikkhunī / Sāmaṇera / Sāmaṇerī",
+        "desc": "Ordained member of the Saṅgha. Activates Vinaya Uposatha recitations (Pātimokkha), solar noon meal boundaries, and true dawn (aruṇodaya) boundaries."
+      },
+      "iitStudentQuestion": {
+        "title": "Are you an IIT student or resident monastic?",
+        "desc": "IIT (International Institute of Theravada) students receive dedicated academic term schedules, recitation syllabus milestones, exams, and monastic campus events.",
+        "yesTitle": "Yes, IIT Student / Resident",
+        "yesDesc": "Full academic & recitation tracking",
+        "noTitle": "No, Other Monastery / Tradition",
+        "noDesc": "Standard monastic Vinaya calendar"
+      },
+      "audioAlerts": {
+        "title": "Solar Noon & Dawn Audio Alerts",
+        "desc": "Automatic bell chime before solar noon meal cutoff and at true dawn.",
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      }
+    },
+    "calendarStep": {
+      "title": "Calendar Tradition",
+      "intro": "Select the lunar reckoning tradition followed by your monastery, lineage, or country.",
+      "styles": {
+        "srilanka": {
+          "name": "Sri Lankan Tradition",
+          "origin": "Sri Lanka & IIT",
+          "desc": "Traditional Theravāda Poya calendar based on Sri Lankan Buddhist Era reckoning.",
+          "sample": "Full Moon Poya Day",
+          "samplePali": "Pasalosvaka Poya"
+        },
+        "thai": {
+          "name": "Thai Tradition",
+          "origin": "Dhammayut & Mahanikaya",
+          "desc": "Thai forest tradition lunar reckoning with 15-Kham and 8-Kham lunar day counting.",
+          "sample": "15-Kham Waxing Moon Uposatha",
+          "samplePali": "Upasatha Khun 15 Kham"
+        },
+        "myanmar": {
+          "name": "Myanmar Tradition",
+          "origin": "Myanmar / Burma",
+          "desc": "Traditional Burmese Thandeikta calendar and lunar month calculations with Watat leap months.",
+          "sample": "Full Moon Day of Tazaungmon",
+          "samplePali": "La-Pyae Uposatha"
+        },
+        "lunar": {
+          "name": "Traditional Lunar",
+          "origin": "Universal Astronomical",
+          "desc": "Pure astronomical lunar calculation matching celestial sun-moon conjunctions.",
+          "sample": "Astronomical Full Moon Phase",
+          "samplePali": "Puṇṇamī Uposatha"
+        }
+      },
+      "previewTitle": "Calendar Style Preview",
+      "eraLabel": "Theravāda Era",
+      "samplePrefix": "Sample:"
+    },
+    "readyStep": {
+      "title": "You're All Set!",
+      "intro": "Your personalized Buddhist calendar and practice space is configured and ready.",
+      "labels": {
+        "language": "Language",
+        "paliScript": "Pāli Script",
+        "theme": "Theme",
+        "location": "Location",
+        "practicePath": "Practice Path",
+        "calendar": "Calendar"
+      },
+      "roles": {
+        "monkIIT": "Monastic (IIT)",
+        "monkGeneral": "Monastic (General)",
+        "lay": "Lay Practitioner"
+      },
+      "modes": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "blessingVerse": "Appamādena sampādetha",
+      "blessingMeaning": "Strive with mindfulness and diligence on the noble path towards liberation."
+    },
+    "analyticsStep": {
+      "title": "Help Improve Sati",
+      "intro": "Share anonymous usage data to help us improve the app for everyone.",
+      "point1": "Anonymous feature usage and crash reports only",
+      "point2": "Never collects personal details, location, or practice logs",
+      "point3": "You can change this anytime in Settings",
+      "allowBtn": "Allow & Enter Sati",
+      "declineBtn": "No Thanks, Enter Sati"
+    }
   }
 }

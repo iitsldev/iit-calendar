@@ -1,4 +1,5 @@
 import React from 'react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 export interface SelectOption {
@@ -19,6 +20,7 @@ export interface LabeledSelectProps {
   label?: string;
   className?: string;
   selectClassName?: string;
+  showChevron?: boolean;
 }
 
 export function LabeledSelect({
@@ -29,6 +31,7 @@ export function LabeledSelect({
   label,
   className,
   selectClassName,
+  showChevron = false,
 }: LabeledSelectProps) {
   const selectedOption = options.find((opt) => String(opt.value) === String(value));
   const selectedFontClass = selectedOption?.fontClass || (selectedOption?.lang ? `lang-font-${selectedOption.lang}` : undefined);
@@ -50,6 +53,7 @@ export function LabeledSelect({
           lang={selectedOption?.lang}
           className={cn(
             "w-full px-4 py-4 rounded-2xl border outline-none transition-all appearance-none cursor-pointer focus:ring-2",
+            showChevron && "pr-10",
             selectClassName || "font-serif text-2xl text-center",
             selectedFontClass
           )}
@@ -80,6 +84,13 @@ export function LabeledSelect({
             );
           })}
         </select>
+        {showChevron && (
+          <ChevronDown
+            size={18}
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none opacity-75"
+            style={{ color: 'var(--accent, var(--sm-accent))' }}
+          />
+        )}
         {badgeLabel && (
           <span
             className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 text-[9px] font-black uppercase tracking-tighter pointer-events-none"
