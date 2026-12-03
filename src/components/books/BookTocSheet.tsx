@@ -63,7 +63,7 @@ export function BookTocSheet({
 
             <div className="flex justify-between items-center px-6 pb-4 pt-1 border-b border-[var(--border-subtle)]">
               <div>
-                <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">Table of Contents</h3>
+                <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">{t('books.tableOfContents') || 'Table of Contents'}</h3>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">{getBookTitle(selectedBook, t)}</p>
               </div>
               <Button onClick={onClose} variant="outline" icon={X} aria-label="Close table of contents" />

@@ -574,7 +574,7 @@ export function SunDetails({
                   {settings.solarNoonBell ? <Bell size={18} /> : <BellOff size={18} />}
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">Solar Noon Alert</span>
+                  <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">{t('settings.alerts.solarNoon') || 'Solar Noon Alert'}</span>
                   <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
                     {settings.solarNoonBell ? (
                       `${settings.noonMultiAlert ? '5-1m' : '5m'} ${settings.noonVoiceAlert ? 'Voice' : 'Bell'}${settings.noonSafeOffset ? ` +${settings.noonSafeOffset}m safe` : ''}`
@@ -592,7 +592,7 @@ export function SunDetails({
                   {settings.dawnBell ? <Bell size={18} /> : <BellOff size={18} />}
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)]">Dawn Alert</span>
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[var(--text-muted)]">{t('settings.alerts.dawn') || 'Dawn Alert'}</span>
                   <span className="text-xs font-bold text-[var(--text-primary)]">
                     {settings.dawnBell ? 'Active' : 'Inactive'}
                   </span>

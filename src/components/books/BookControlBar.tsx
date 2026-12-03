@@ -88,7 +88,7 @@ export function BookControlBar({
             placeholder={
               selectedBook
                 ? `${t('common.search')}...`
-                : `${t('common.search') || 'Search'} across all books...`
+                : (t('common.searchAllBooks') || `${t('common.search') || 'Search'} across all books...`)
             }
             value={searchTerm}
             onFocus={() => setIsSearchFocused(true)}

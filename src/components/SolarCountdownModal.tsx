@@ -407,7 +407,7 @@ export function SolarCountdownModal({
           {!targetInfo.isPassed && (
             <div className="w-full max-w-[280px] sm:max-w-xs px-2 mt-5">
               <div className="flex items-center justify-between text-[10px] font-semibold text-[var(--text-muted)] mb-1.5">
-                <span>Progress to Noon</span>
+                <span>{t('solarCountdown.progressToNoon') || 'Progress to Noon'}</span>
                 <span className="tabular-nums font-bold">{Math.round(sessionProgress)}%</span>
               </div>
               <div className="h-2 w-full rounded-full bg-[var(--bg-muted)] overflow-hidden p-0.5 border border-[var(--border-subtle)]">
@@ -479,7 +479,7 @@ export function SolarCountdownModal({
         <div className="w-full flex items-center justify-between pt-5 mt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Screen stays awake</span>
+            <span>{t('solarCountdown.screenStaysAwake') || 'Screen stays awake'}</span>
           </div>
 
           <button

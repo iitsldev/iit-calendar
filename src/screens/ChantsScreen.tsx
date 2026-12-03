@@ -399,8 +399,8 @@ export function ChantsScreen({ settings }: { settings: Settings }) {
                     {/* Stopwatch Mode Toggle */}
                     <div className="flex justify-between items-center pb-2">
                       <div>
-                        <h4 className="font-serif text-sm font-bold text-[var(--text-primary)] leading-tight">Stopwatch Mode</h4>
-                        <p className="text-[10px] text-stone-500 dark:text-stone-400 mt-1">Chant without duration limit</p>
+                        <h4 className="font-serif text-sm font-bold text-[var(--text-primary)] leading-tight">{t('meditation.stopwatchMode') || 'Stopwatch Mode'}</h4>
+                        <p className="text-[10px] text-stone-500 dark:text-stone-400 mt-1">{t('chant.stopwatchDesc') || 'Chant without duration limit'}</p>
                       </div>
                       <Toggle value={isStopwatch} onToggle={() => setIsStopwatch(!isStopwatch)} />
                     </div>
@@ -534,7 +534,7 @@ export function ChantsScreen({ settings }: { settings: Settings }) {
                       type="text"
                       value={newChant.title}
                       onChange={e => setNewChant({ ...newChant, title: e.target.value })}
-                      placeholder="e.g. Itipiso"
+                      placeholder={t('chant.titlePlaceholder') || 'e.g. Itipiso'}
                       className="w-full px-5 py-4 rounded-2xl text-stone-900 dark:text-stone-100 border focus:ring-2 focus:ring-[var(--accent)]/20"
                       style={{
                         backgroundColor: 'var(--bg-card-alt)',
@@ -554,7 +554,7 @@ export function ChantsScreen({ settings }: { settings: Settings }) {
                     <textarea
                       value={newChant.content}
                       onChange={e => setNewChant({ ...newChant, content: e.target.value })}
-                      placeholder="Enter Pali text..."
+                      placeholder={t('chant.paliPlaceholder') || 'Enter Pali text...'}
                       rows={4}
                       className="w-full px-5 py-4 rounded-2xl text-stone-900 dark:text-stone-100 border focus:ring-2 focus:ring-[var(--accent)]/20 resize-none"
                       style={{

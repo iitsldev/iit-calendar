@@ -129,7 +129,7 @@ export function BookSearchSheet({
                   <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     {selectedBook
                       ? `Searching in ${getBookTitle(selectedBook, t)}`
-                      : 'Searching across all books'}
+                      : (t('common.searchingAllBooks') || 'Searching across all books')}
                     {searchTerm.trim().length >= 2 && ` • ${searchResults.length} ${searchResults.length === 1 ? 'result' : 'results'} found`}
                   </p>
                 </div>
@@ -147,7 +147,7 @@ export function BookSearchSheet({
                 <input
                   type="text"
                   autoFocus
-                  placeholder="Search across headings and text..."
+                  placeholder={t('books.searchPlaceholder') || 'Search across headings and text...'}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-10 pr-10 py-2.5 bg-[var(--bg-input)] text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 transition-all"
@@ -168,13 +168,13 @@ export function BookSearchSheet({
               {searchTerm.trim().length < 2 ? (
                 <div className="py-12 text-center text-[var(--text-muted)] space-y-2">
                   <Search size={32} className="mx-auto opacity-40 mb-2" />
-                  <p className="text-sm font-medium">Type at least 2 characters to search</p>
-                  <p className="text-xs opacity-75">Searches across all volumes, chapters, topics, and text</p>
+                  <p className="text-sm font-medium">{t('books.searchMinChars') || 'Type at least 2 characters to search'}</p>
+                  <p className="text-xs opacity-75">{t('books.searchScopeDesc') || 'Searches across all volumes, chapters, topics, and text'}</p>
                 </div>
               ) : searchResults.length === 0 ? (
                 <div className="py-12 text-center text-[var(--text-muted)] space-y-2">
-                  <p className="text-sm font-semibold text-[var(--text-primary)]">No matching results found</p>
-                  <p className="text-xs">Try searching for a different keyword or Pali phrase</p>
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">{t('books.noResults') || 'No matching results found'}</p>
+                  <p className="text-xs">{t('books.tryDifferentKeyword') || 'Try searching for a different keyword or Pali phrase'}</p>
                 </div>
               ) : (
                 searchResults.map(({ item, matchSnippet }) => {

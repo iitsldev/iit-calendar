@@ -338,7 +338,7 @@ export function CalendarScreen({
         {/* Title & Tagline info inside the card */}
         <div className="px-2 text-center flex flex-col items-center relative w-full pr-12 pl-12">
           <h1 className="font-serif text-3xl font-bold text-[var(--text-primary)] leading-none mb-1.5">
-            Sati
+            {t('common.appName') || 'Sati'}
           </h1>
           <Button
             onClick={() => setShowSettings(true)}
@@ -374,7 +374,7 @@ export function CalendarScreen({
                 className="font-sans text-3xl sm:text-4xl font-bold leading-none flex items-baseline gap-2.5"
                 style={{ color: 'var(--accent)' }}
               >
-                <span>{format(currentDate, 'MMMM')}</span>
+                <span>{new Intl.DateTimeFormat(language, { month: 'long' }).format(currentDate)}</span>
                 <span className="font-normal text-2xl sm:text-3xl opacity-80">
                   {format(currentDate, 'yyyy')}
                 </span>
@@ -590,7 +590,7 @@ export function CalendarScreen({
                         <div className="p-4 flex justify-between items-start">
                           <div className="flex flex-col gap-1.5">
                             <p className="text-2xl font-bold leading-tight" style={{ color: 'var(--accent)' }}>
-                              {format(nextUposatha.date, 'MMMM d')}
+                              {new Intl.DateTimeFormat(language, { month: 'long', day: 'numeric' }).format(nextUposatha.date)}
                             </p>
                             <div className="flex items-center gap-1.5">
                               <span style={{ color: 'var(--accent)', opacity: 0.65 }}>

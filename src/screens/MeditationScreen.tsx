@@ -387,7 +387,7 @@ export function MeditationScreen() {
             />
           )}
           <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] leading-none">
-            Practice mindfulness
+            {t('meditation.subtitle') || 'Practice mindfulness'}
           </p>
         </div>
 
@@ -577,7 +577,7 @@ export function MeditationScreen() {
                       ? (mins > 0 ? `${hours}h ${mins}m` : `${hours}h`)
                       : `${mins}m`;
                     return [
-                      { icon: Award, value: String(currentStreak), label: t('meditation.currentStreak') || 'Day Streak' },
+                      { icon: Award, value: String(currentStreak), label: t('chant.dayStreak') || 'Day Streak' },
                       {
                         icon: Clock,
                         value: formattedValue,

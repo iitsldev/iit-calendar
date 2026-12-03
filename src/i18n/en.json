@@ -1,5 +1,6 @@
 {
   "common": {
+    "appName": "Sati",
     "home": "Home",
     "calendar": "Calendar",
     "meditate": "Meditate",
@@ -27,7 +28,9 @@
     "language": "Language",
     "appearance": "Appearance",
     "script": "Script",
-    "endOfBook": "End of Book"
+    "endOfBook": "End of Book",
+    "searchAllBooks": "Search across all books...",
+    "searchingAllBooks": "Searching across all books"
   },
   "calendar": {
     "yearSuffix": "BE",
@@ -149,7 +152,54 @@
       "eula": "Terms",
       "analyticsLabel": "Share Anonymous Analytics",
       "analyticsDesc": "Help improve Sati with anonymous usage and crash data. No personal data is collected."
-    }
+    },
+    "backup": {
+      "title": "Backup & Restore",
+      "desc": "Export your local settings, chanting history, and meditation stats to move them to another device, or import a previously saved backup file.",
+      "export": "Export",
+      "import": "Import"
+    },
+    "fontSize": {
+      "title": "Font Size",
+      "small": "Small",
+      "normal": "Normal",
+      "large": "Large"
+    },
+    "appearance": {
+      "themeMode": "Theme Mode",
+      "light": "Light",
+      "dark": "Dark",
+      "colorTheme": "Color Theme"
+    },
+    "alerts": {
+      "title": "Alerts & Notifications",
+      "solarNoon": "Solar Noon Alert",
+      "countdown": "Countdown alerts (5, 4, 3, 2, 1 min)",
+      "voice": "Voice announcements",
+      "safeOffset": "Safe Offset",
+      "minEarly": "min early",
+      "dawn": "Dawn Alert"
+    },
+    "role": {
+      "title": "Practice Path & Role",
+      "lay": "Lay Practitioner",
+      "monastic": "Monastic (Saṅgha)",
+      "iitTitle": "IIT Student / Resident Monastic",
+      "iitDesc": "Enables IIT curriculum events, recitation syllabus tracking, and monastic academic schedules."
+    },
+    "updateChannel": "Update Channel",
+    "otaUpdateChannel": "OTA Update Channel",
+    "dawnCalc": {
+      "sunAngleMethod": "Sun Angle (Astrology Method)",
+      "timeShiftMethod": "Time Shift (Fixed Minutes Early)",
+      "sunAltitudeAngle": "Sun Altitude Angle:",
+      "calibrate": "Calibrate",
+      "calibrateHint": "Input today's actual dawn time to calibrate.",
+      "preview": "Preview:",
+      "customMinutes": "Custom minutes before sunrise",
+      "min": "min"
+    },
+    "languageAndScript": "Language & Script"
   },
   "sun": {
     "solarEvents": "Solar Events",
@@ -276,7 +326,8 @@
     "noSessionsYet": "No meditation sessions recorded yet",
     "deleteRecordConfirm": "Are you sure you want to delete this session?",
     "testAlert": "Test Alert",
-    "testingAlert": "Testing Alert..."
+    "testingAlert": "Testing Alert...",
+    "subtitle": "Practice mindfulness"
   },
   "chant": {
     "chantCounter": "Chant Counter",
@@ -318,7 +369,10 @@
     "setDailyGoal": "Set Daily Goal",
     "novice": "Novice",
     "devotee": "Devotee",
-    "master": "Master"
+    "master": "Master",
+    "stopwatchDesc": "Chant without duration limit",
+    "titlePlaceholder": "e.g. Itipiso",
+    "paliPlaceholder": "Enter Pali text..."
   },
   "chantNotes": {
     "threeTimes": "(Three times)",
@@ -363,7 +417,7 @@
       "instituteName": "International Institute of Theravāda",
       "title": "Welcome to Sati",
       "subtitle": "IIT Theravāda Calendar & Practice Companion",
-      "intro": "Please choose your preferred language to personalize your experience.",
+      "intro": "Please choose your preferred language.",
       "selectLanguageLabel": "Select Language"
     },
     "scriptStep": {
@@ -512,8 +566,8 @@
         "light": "Light",
         "dark": "Dark"
       },
-      "blessingVerse": "Appamādena sampādetha",
-      "blessingMeaning": "Strive with mindfulness and diligence on the noble path towards liberation."
+      "blessingVerse": "Buddhasāsanaṃ ciraṃ tiṭṭhatu",
+      "blessingMeaning": "May the Dispensation of the Buddha endure long."
     },
     "analyticsStep": {
       "title": "Help Improve Sati",
@@ -521,8 +575,20 @@
       "point1": "Anonymous feature usage and crash reports only",
       "point2": "Never collects personal details, location, or practice logs",
       "point3": "You can change this anytime in Settings",
-      "allowBtn": "Allow & Enter Sati",
-      "declineBtn": "No Thanks, Enter Sati"
+      "allowBtn": "Allow",
+      "declineBtn": "Don't allow"
     }
+  },
+  "solarCountdown": {
+    "progressToNoon": "Progress to Noon",
+    "screenStaysAwake": "Screen stays awake"
+  },
+  "books": {
+    "searchPlaceholder": "Search across headings and text...",
+    "searchMinChars": "Type at least 2 characters to search",
+    "searchScopeDesc": "Searches across all volumes, chapters, topics, and text",
+    "noResults": "No matching results found",
+    "tryDifferentKeyword": "Try searching for a different keyword or Pali phrase",
+    "tableOfContents": "Table of Contents"
   }
 }

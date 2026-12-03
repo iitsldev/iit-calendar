@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Sparkles,
@@ -147,8 +147,8 @@ type OnboardingStepId =
   | 'identity'
   | 'monastic_details'
   | 'calendar'
-  | 'ready'
-  | 'analytics';
+  | 'analytics'
+  | 'ready';
 
 export function OnboardingModal({
   show,
@@ -166,7 +166,9 @@ export function OnboardingModal({
       isIITStudent: defaultRole === 'monk' ? (settings.isIITStudent ?? true) : false,
     };
   });
-  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const [heroHeight, setHeroHeight] = useState<number | null>(null);
 
   // Reset scroll position to top whenever advancing or going back
   useEffect(() => {
@@ -174,6 +176,41 @@ export function OnboardingModal({
       scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [currentStepIndex]);
+
+  // Smoothly track ideal hero height as step content or viewport size changes
+  useLayoutEffect(() => {
+    if (!show) return;
+
+    const computeHeroHeight = () => {
+      const container = scrollContainerRef.current;
+      const main = mainRef.current;
+      if (!container || !main) return;
+      const activeStep = main.querySelector(`[data-step="${currentStepId}"]`) as HTMLElement | null;
+      if (!activeStep || activeStep.offsetHeight < 20) return;
+
+      const containerH = container.clientHeight;
+      const mainStyles = getComputedStyle(main);
+      const mainPadY = (parseFloat(mainStyles.paddingTop) || 0) + (parseFloat(mainStyles.paddingBottom) || 0);
+      const mainNaturalH = activeStep.offsetHeight + mainPadY;
+      const minHero = 116;
+      const available = containerH - minHero - mainNaturalH;
+      const nextHeight = available > 0 ? Math.round(minHero + available * (6 / 7)) : minHero;
+
+      setHeroHeight(prev => (prev === nextHeight ? prev : nextHeight));
+    };
+
+    computeHeroHeight();
+
+    const observer = new ResizeObserver(() => {
+      computeHeroHeight();
+    });
+
+    if (scrollContainerRef.current) observer.observe(scrollContainerRef.current);
+    const activeStep = mainRef.current?.querySelector(`[data-step="${currentStepId}"]`);
+    if (activeStep) observer.observe(activeStep);
+
+    return () => observer.disconnect();
+  }, [show, currentStepIndex]);
 
   // Search & Geocoding state
   const [addressSearch, setAddressSearch] = useState('');
@@ -233,8 +270,8 @@ export function OnboardingModal({
     'identity',
     ...(localSettings.userRole === 'monk' ? (['monastic_details'] as const) : []),
     'calendar',
-    'ready',
     'analytics',
+    'ready',
   ];
   const currentStepId: OnboardingStepId = activeSteps[currentStepIndex] || 'language';
 
@@ -253,6 +290,11 @@ export function OnboardingModal({
       setDirection(-1);
       setCurrentStepIndex(prev => prev - 1);
     }
+  };
+
+  const handleAnalyticsChoice = (analyticsConsent: boolean) => {
+    setLocalSettings(prev => ({ ...prev, analyticsConsent }));
+    handleNext();
   };
 
   const handleFinish = (analyticsConsent?: boolean) => {
@@ -342,14 +384,21 @@ export function OnboardingModal({
   };
 
   return (
-    <div
-      ref={scrollContainerRef}
-      className="fixed inset-0 z-[120] h-[100dvh] w-full overflow-y-auto bg-[var(--bg-main)] font-sans scrollbar-hide"
-    >
+    <div className="fixed inset-0 z-[120] h-[100dvh] w-full flex flex-col bg-[var(--bg-main)] font-sans">
+      <div
+        ref={scrollContainerRef}
+        className="flex-1 min-h-0 w-full overflow-y-auto scrollbar-hide"
+      >
       <div className="min-h-full w-full flex flex-col">
-        {/* ── FLEXIBLE CURVED HERO HEADER (Expands to fill tall/short-content screens, shrinks when content is tall) ── */}
-        <div
-          className="relative w-full flex-[6_1_116px] min-h-[116px] flex flex-col items-center justify-between overflow-hidden transition-colors duration-500"
+        {/* ── FLEXIBLE CURVED HERO HEADER (Expands to fill tall/short-content screens, shrinks smoothly when content is tall) ── */}
+        <motion.div
+          initial={false}
+          animate={heroHeight !== null ? { height: heroHeight } : undefined}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className={cn(
+            "relative w-full min-h-[116px] flex flex-col items-center justify-between overflow-x-clip transition-colors duration-500",
+            heroHeight !== null ? "shrink-0" : "flex-[6_1_116px]"
+          )}
           style={{
             background: localSettings.darkMode
               ? 'linear-gradient(175deg, color-mix(in srgb, var(--accent) 28%, var(--bg-main)) 0%, color-mix(in srgb, var(--accent) 10%, var(--bg-main)) 100%)'
@@ -370,17 +419,21 @@ export function OnboardingModal({
           <svg
             viewBox="0 0 400 120"
             preserveAspectRatio="none"
-            className="absolute bottom-0 left-0 w-full h-[46%] pointer-events-none"
+            className="absolute bottom-0 left-0 w-full h-[58%] pointer-events-none"
           >
-            <path
-              d="M0,78 Q75,32 165,64 T325,52 Q368,42 400,66 L400,120 L0,120 Z"
+            <motion.path
+              d="M0,44 C66,18 134,18 200,44 C266,70 334,70 400,44 C466,18 534,18 600,44 C666,70 734,70 800,44 L800,130 L0,130 Z"
               fill="var(--accent)"
               opacity={localSettings.darkMode ? 0.14 : 0.1}
+              animate={{ x: [0, -400] }}
+              transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
             />
-            <path
-              d="M0,92 Q110,54 215,82 T400,72 L400,120 L0,120 Z"
+            <motion.path
+              d="M0,64 C66,84 134,84 200,64 C266,44 334,44 400,64 C466,84 534,84 600,64 C666,44 734,44 800,64 L800,130 L0,130 Z"
               fill="var(--accent)"
               opacity={localSettings.darkMode ? 0.2 : 0.14}
+              animate={{ x: [0, -400] }}
+              transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
             />
           </svg>
 
@@ -476,27 +529,25 @@ export function OnboardingModal({
 
           {/* Gentle Full-Width Arch Transition (No Card-Like Rounded Corners) */}
           <svg
-            viewBox="0 0 100 24"
+            viewBox="0 0 100 25"
             preserveAspectRatio="none"
-            className="relative z-10 w-full h-5 sm:h-7 shrink-0 block"
+            className="relative z-10 w-full h-12 sm:h-14 shrink-0 block -mb-[2px]"
           >
-            <path d="M0,24 Q50,0 100,24 Z" fill="var(--bg-main)" />
+            <path d="M0,24 Q50,-4 100,24 L100,26 L0,26 Z" fill="var(--bg-main)" />
           </svg>
-        </div>
+        </motion.div>
 
-        {/* ── CONTENT & ACTION BUTTONS ── */}
-        <main className="w-full max-w-xl mx-auto px-5 sm:px-10 pt-2 pb-4 flex-[1_0_auto] flex flex-col justify-between">
-          {/* Step Content */}
-          <div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentStepId}
-                initial={{ opacity: 0, y: direction * 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -direction * 15 }}
-                transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="space-y-4"
-              >
+        {/* ── STEP CONTENT ── */}
+        <main ref={mainRef} className="relative z-10 w-full max-w-xl mx-auto px-5 sm:px-10 pt-2 pb-4 flex-[1_0_auto] flex flex-col">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={currentStepId}
+              data-step={currentStepId}
+              initial={{ opacity: 0, y: direction * 12 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, y: -direction * 8, transition: { duration: 0.16, ease: 'easeOut' } }}
+              className="space-y-4 w-full"
+            >
                 {/* STEP: WELCOME & UI LANGUAGE ONLY (CARDS INSTEAD OF DROPDOWN) */}
                 {currentStepId === 'language' && (
                   <div className="space-y-4">
@@ -1101,12 +1152,12 @@ export function OnboardingModal({
 
               {/* STEP: SETUP SUMMARY & CELEBRATION */}
               {currentStepId === 'ready' && (
-                <div className="space-y-4 text-center py-1">
-                  <div className="space-y-1">
+                <div className="space-y-4 text-center">
+                  <div className="text-center sm:text-left space-y-1">
                     <h2 className="font-serif text-xl sm:text-2xl font-bold" style={{ color: 'var(--accent)' }}>
                       {tr('readyStep.title')}
                     </h2>
-                    <p className="text-xs sm:text-sm max-w-sm mx-auto leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-xs sm:text-sm leading-snug" style={{ color: 'var(--text-secondary)' }}>
                       {tr('readyStep.intro')}
                     </p>
                   </div>
@@ -1175,7 +1226,10 @@ export function OnboardingModal({
                   {/* Dhamma Encouragement Blessing */}
                   <div className="p-3 rounded-xl bg-[var(--bg-card-alt)] border space-y-0.5" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="font-serif text-sm font-bold italic" style={{ color: 'var(--accent)' }}>
-                      "{tr('readyStep.blessingVerse')}"
+                      <PaliText
+                        text="Buddhasāsanaṃ ciraṃ tiṭṭhatu"
+                        script={localSettings.paliScript}
+                      />
                     </div>
                     <p className="text-[11px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
                       {tr('readyStep.blessingMeaning')}
@@ -1184,7 +1238,7 @@ export function OnboardingModal({
                 </div>
               )}
 
-              {/* STEP: ANONYMOUS ANALYTICS CONSENT (LAST SCREEN) */}
+              {/* STEP: ANONYMOUS ANALYTICS CONSENT */}
               {currentStepId === 'analytics' && (
                 <div className="space-y-4">
                   <div className="text-center sm:text-left space-y-1">
@@ -1219,31 +1273,33 @@ export function OnboardingModal({
               )}
             </motion.div>
           </AnimatePresence>
-        </div>
+        </main>
+      </div>
+      </div>
 
-        {/* ── ACTION BUTTONS AT END OF CONTENT ── */}
+      {/* ── FIXED BOTTOM ACTION BUTTONS (No animation, higher z-index) ── */}
+      <div className="relative z-20 shrink-0 w-full bg-[var(--bg-main)]">
         <div
-          className="pt-4 flex flex-col items-center gap-1.5 w-full shrink-0"
+          className="w-full max-w-xl mx-auto px-5 sm:px-10 pt-2 flex flex-col items-center gap-1.5"
           style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
         >
           {currentStepId === 'analytics' ? (
             <>
               <button
                 type="button"
-                onClick={() => handleFinish(true)}
+                onClick={() => handleAnalyticsChoice(true)}
                 className="w-full py-3.5 rounded-full text-sm sm:text-base font-bold flex items-center justify-center gap-2 text-white shadow-xl active:scale-[0.98] transition-all cursor-pointer"
                 style={{
                   backgroundColor: 'var(--accent)',
                   boxShadow: '0 10px 30px var(--accent-ring)'
                 }}
               >
-                <Sparkles size={18} />
                 <span>{tr('analyticsStep.allowBtn')}</span>
               </button>
               <button
                 type="button"
-                onClick={() => handleFinish(false)}
-                className="w-full py-3 rounded-full text-xs sm:text-sm font-bold border transition-all active:scale-[0.98] cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
+                onClick={() => handleAnalyticsChoice(false)}
+                className="w-full py-3.5 rounded-full text-sm sm:text-base font-bold border flex items-center justify-center transition-all active:scale-[0.98] cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
                 style={{
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--text-primary)',
@@ -1275,23 +1331,27 @@ export function OnboardingModal({
                 boxShadow: '0 10px 30px var(--accent-ring)'
               }}
             >
-              <Sparkles size={18} />
               <span>{tr('enterSatiBtn')}</span>
             </button>
           )}
 
-          {currentStepIndex > 0 && (
-            <button
-              type="button"
-              onClick={handleBack}
-              className="text-xs font-bold py-1 px-4 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              {tr('backBtn')}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleBack}
+            disabled={currentStepIndex === 0}
+            aria-hidden={currentStepIndex === 0}
+            tabIndex={currentStepIndex === 0 ? -1 : 0}
+            className={cn(
+              "text-xs font-bold py-1 px-4 rounded-full transition-colors",
+              currentStepIndex === 0
+                ? "invisible pointer-events-none"
+                : "hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
+            )}
+            style={{ color: 'var(--text-muted)' }}
+          >
+            {tr('backBtn')}
+          </button>
         </div>
-      </main>
       </div>
     </div>
   );

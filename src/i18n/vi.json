@@ -1,5 +1,6 @@
 {
   "common": {
+    "appName": "Sati",
     "home": "Trang chủ",
     "calendar": "Lịch",
     "meditate": "Thiền định",
@@ -23,7 +24,13 @@
     "language": "Ngôn ngữ",
     "appearance": "Giao diện",
     "script": "Ký tự",
-    "endOfBook": "Hết sách"
+    "endOfBook": "Hết sách",
+    "booksSubtitle": "Kinh sách & Văn bản Pháp",
+    "searchAllBooks": "Tìm kiếm trong tất cả sách...",
+    "searchingAllBooks": "Đang tìm trong tất cả sách",
+    "chantingBookSubtitle": "Kinh tụng hằng ngày & Hộ trì",
+    "memorizationSubtitle": "Kệ tụng và kinh để ghi nhớ",
+    "edit": "Chỉnh sửa"
   },
   "calendar": {
     "yearSuffix": "PL",
@@ -70,7 +77,18 @@
       "fri": "T6",
       "sat": "T7"
     },
-    "buddhistCalendar": "Lịch Phật Giáo"
+    "buddhistCalendar": "Lịch Phật Giáo",
+    "inDays_one": "Còn 1 ngày",
+    "reorderCards": "Sắp xếp lại thẻ",
+    "cards": {
+      "uposatha": "Nhắc ngày Bố-tát",
+      "sun": "Chi tiết Mặt trời",
+      "pali_vassa": "Pāli & An cư",
+      "atikkanta": "Tiến trình Phật lịch",
+      "recitation": "Tụng đọc Pāli",
+      "events": "Lịch trình & Sự kiện",
+      "reflection": "Chiêm nghiệm hằng ngày"
+    }
   },
   "settings": {
     "tradition": "Truyền thống Lịch",
@@ -122,8 +140,66 @@
     },
     "legal": {
       "analyticsLabel": "Chia sẻ dữ liệu phân tích ẩn danh",
-      "analyticsDesc": "Giúp cải thiện Sati bằng dữ liệu sử dụng và lỗi ẩn danh. Không thu thập dữ liệu cá nhân."
-    }
+      "analyticsDesc": "Giúp cải thiện Sati bằng dữ liệu sử dụng và lỗi ẩn danh. Không thu thập dữ liệu cá nhân.",
+      "title": "Pháp lý & Thông tin",
+      "button": "Giới thiệu, Quyền riêng tư & Điều khoản",
+      "aboutApp": "Về ứng dụng",
+      "aboutTitle": "Về Sati",
+      "aboutP1": "Sati được phát triển nhằm hỗ trợ cộng đồng Pháp bảo, với sự hướng dẫn, cố vấn và khích lệ từ Đại đức Werapitiye Devananda Thera.",
+      "aboutP2": "Ứng dụng này dành tặng chư Tăng và Phật tử đang tinh tấn gìn giữ, thực hành và lan tỏa Chánh pháp.",
+      "aboutP3": "Mã nguồn và nội dung được chia sẻ miễn phí trên GitHub cho mục đích phi thương mại.",
+      "about": "Giới thiệu",
+      "attributions": "Ghi nhận",
+      "privacy": "Quyền riêng tư",
+      "eula": "Điều khoản"
+    },
+    "backup": {
+      "title": "Sao lưu & Khôi phục",
+      "desc": "Xuất cài đặt, lịch sử tụng niệm và thống kê thiền định để chuyển sang thiết bị khác, hoặc nhập tệp sao lưu đã lưu trước đó.",
+      "export": "Xuất",
+      "import": "Nhập"
+    },
+    "fontSize": {
+      "title": "Cỡ chữ",
+      "small": "Nhỏ",
+      "normal": "Vừa",
+      "large": "Lớn"
+    },
+    "appearance": {
+      "themeMode": "Chế độ giao diện",
+      "light": "Sáng",
+      "dark": "Tối",
+      "colorTheme": "Màu chủ đạo"
+    },
+    "alerts": {
+      "title": "Cảnh báo & Thông báo",
+      "solarNoon": "Báo giờ Ngọ",
+      "countdown": "Đếm ngược (5, 4, 3, 2, 1 phút)",
+      "voice": "Thông báo giọng nói",
+      "safeOffset": "Khoảng an toàn",
+      "minEarly": "phút trước",
+      "dawn": "Báo Minh tướng"
+    },
+    "role": {
+      "title": "Con đường tu tập & Vai trò",
+      "lay": "Cư sĩ",
+      "monastic": "Tu sĩ (Tăng đoàn)",
+      "iitTitle": "Học viên IIT / Tu sĩ nội trú",
+      "iitDesc": "Bật các sự kiện chương trình IIT, theo dõi giáo trình tụng đọc và lịch học."
+    },
+    "updateChannel": "Kênh cập nhật",
+    "otaUpdateChannel": "Kênh cập nhật OTA",
+    "dawnCalc": {
+      "sunAngleMethod": "Góc Mặt Trời (Phương pháp Chiêm tinh)",
+      "timeShiftMethod": "Dịch thời gian (Số phút cố định trước bình minh)",
+      "sunAltitudeAngle": "Góc cao Mặt Trời:",
+      "calibrate": "Hiệu chỉnh",
+      "calibrateHint": "Nhập giờ bình minh thực tế hôm nay để hiệu chỉnh.",
+      "preview": "Xem trước:",
+      "customMinutes": "Số phút tùy chỉnh trước khi mặt trời mọc",
+      "min": "phút"
+    },
+    "languageAndScript": "Ngôn ngữ & Chữ viết"
   },
   "sun": {
     "solarEvents": "Sự kiện Mặt trời",
@@ -200,7 +276,12 @@
     "longBreakInterval": "Khoảng thời gian nghỉ dài",
     "task": "NHIỆM VỤ",
     "autoCheckTasks": "Tự động đánh dấu nhiệm vụ",
-    "checkToBottom": "Chuyển việc đã xong xuống dưới"
+    "checkToBottom": "Chuyển việc đã xong xuống dưới",
+    "subtitle": "Tập trung & Nghỉ ngơi theo giờ",
+    "timeFocused": "Thời gian tập trung",
+    "insights": "Thống kê",
+    "configs": "Cài đặt",
+    "weeklyAverage": "Trung bình ngày"
   },
   "meditation": {
     "startingIn": "Bắt đầu sau",
@@ -226,11 +307,31 @@
     "seconds": "giây",
     "bellType": "Loại chuông",
     "saveSettings": "Lưu cài đặt",
-    "minutes": "phút"
+    "minutes": "phút",
+    "subtitle": "Thực hành chánh niệm",
+    "alertMode": "Tùy chọn thông báo",
+    "vibrateAndSound": "Rung + Âm thanh",
+    "soundOnly": "Chỉ âm thanh",
+    "vibrateOnly": "Chỉ rung",
+    "addMissingRecord": "Thêm phiên bị thiếu",
+    "addMissingRecordDesc": "Ghi lại phiên thiền đã hoàn thành trước đó",
+    "pastSessionDate": "Ngày",
+    "pastSessionTime": "Giờ",
+    "duration": "Thời lượng",
+    "addRecord": "Lưu",
+    "recentSessions": "Phiên gần đây",
+    "noSessionsYet": "Chưa có phiên thiền nào được ghi lại",
+    "deleteRecordConfirm": "Bạn có chắc muốn xóa phiên này không?",
+    "stopwatchMode": "Chế độ bấm giờ",
+    "stopwatchDesc": "Thiền không giới hạn thời gian",
+    "stopwatch": "Bấm giờ",
+    "elapsed": "Đã trôi qua",
+    "testAlert": "Thử",
+    "testingAlert": "Đang thử..."
   },
   "chant": {
     "chantCounter": "Máy đếm số lần tụng",
-    "focusMind": "Nhất tâm tụng niệm",
+    "focusMind": "Kinh tụng thiêng liêng",
     "chant": "Tụng niệm",
     "insights": "Phân tích",
     "consecutivePractice": "Tập luyện liên tục",
@@ -265,7 +366,13 @@
     "setDailyGoal": "Đặt mục tiêu hàng ngày",
     "novice": "Sơ học",
     "devotee": "Tín thành",
-    "master": "Thành thục"
+    "master": "Thành thục",
+    "stopwatchDesc": "Tụng niệm không giới hạn thời gian",
+    "titlePlaceholder": "VD: Itipiso",
+    "paliPlaceholder": "Nhập văn bản Pāli...",
+    "unknown": "Không rõ",
+    "totalTime": "Tổng thời gian",
+    "selectChant": "Chọn bài tụng"
   },
   "chantNotes": {
     "threeTimes": "(Ba lần)",
@@ -310,7 +417,7 @@
       "instituteName": "Viện Theravāda Quốc tế (IIT)",
       "title": "Chào mừng bạn đến với Sati",
       "subtitle": "Lịch Phật giáo Nguyên thủy & Bạn đồng hành tu tập IIT",
-      "intro": "Vui lòng chọn ngôn ngữ giao diện của bạn để cá nhân hóa trải nghiệm.",
+      "intro": "Vui lòng chọn ngôn ngữ giao diện của bạn.",
       "selectLanguageLabel": "Chọn ngôn ngữ"
     },
     "scriptStep": {
@@ -459,8 +566,8 @@
         "light": "Sáng",
         "dark": "Tối"
       },
-      "blessingVerse": "Appamādena sampādetha",
-      "blessingMeaning": "Hãy tinh tấn nỗ lực với chánh niệm để đạt đến sự giải thoát hoàn toàn."
+      "blessingVerse": "Buddhasāsanaṃ ciraṃ tiṭṭhatu",
+      "blessingMeaning": "Cầu mong Giáo pháp của Đức Phật trường tồn mãi mãi."
     },
     "analyticsStep": {
       "title": "Chung tay cải thiện Sati",
@@ -468,8 +575,20 @@
       "point1": "Chỉ thu thập mức độ dùng tính năng và báo cáo lỗi ẩn danh",
       "point2": "Không bao giờ thu thập thông tin cá nhân, vị trí hay nhật ký tu tập",
       "point3": "Bạn có thể thay đổi tùy chọn này bất kỳ lúc nào trong Cài đặt",
-      "allowBtn": "Đồng ý & Bắt đầu",
-      "declineBtn": "Không, Bắt đầu ngay"
+      "allowBtn": "Cho phép",
+      "declineBtn": "Không cho phép"
     }
+  },
+  "solarCountdown": {
+    "progressToNoon": "Tiến trình đến giờ Ngọ",
+    "screenStaysAwake": "Màn hình luôn bật"
+  },
+  "books": {
+    "searchPlaceholder": "Tìm theo tiêu đề và nội dung...",
+    "searchMinChars": "Nhập ít nhất 2 ký tự để tìm kiếm",
+    "searchScopeDesc": "Tìm kiếm trong tất cả các tập, chương, chủ đề và văn bản",
+    "noResults": "Không tìm thấy kết quả phù hợp",
+    "tryDifferentKeyword": "Thử tìm kiếm với từ khóa hoặc cụm từ Pāli khác",
+    "tableOfContents": "Mục lục"
   }
 }
