@@ -27,6 +27,7 @@ export const UI_LANGUAGES = [
   { value: 'my', label: 'မြန်မာ', lang: 'my', fontClass: 'lang-ui-my', fontFamily: "'Noto Sans Myanmar', 'myanmar', 'Pyidaungsu', sans-serif" },
   { value: 'km', label: 'ខ្មែរ', lang: 'km', fontClass: 'lang-ui-km', fontFamily: "'Noto Sans Khmer', 'khmer', sans-serif" },
   { value: 'lo', label: 'ລາວ', lang: 'lo', fontClass: 'lang-ui-lo', fontFamily: "'lao-ui', 'lao', sans-serif" },
+  { value: 'ru', label: 'Русский', lang: 'ru', fontClass: 'lang-ui-ru', fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif" },
 ] as const;
 
 export const PALI_SCRIPTS = [
