@@ -333,7 +333,7 @@ export function OnboardingModal({
         console.error(err);
         alert(tr('locationStep.gpsError'));
       },
-      { timeout: 10000, enableHighAccuracy: true }
+      { timeout: 10000, enableHighAccuracy: false }
     );
   };
 

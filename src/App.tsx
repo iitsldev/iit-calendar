@@ -203,7 +203,8 @@ export default function App() {
       (err) => {
         console.error(err);
         alert("Could not get location. Ensure permissions are granted.");
-      }
+      },
+      { timeout: 10000, enableHighAccuracy: false }
     );
   };
 
