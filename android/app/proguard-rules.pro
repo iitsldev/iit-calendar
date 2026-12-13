@@ -1,21 +1,36 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Preserve annotations, generic signatures, and line numbers for Capacitor reflection and Play Console stack traces
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,SourceFile,LineNumberTable
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Keep Capacitor annotations intact so R8 Full Mode does not assume getAnnotation(...) returns null
+# and strip PluginHandle.pluginAnnotation (which causes NPE in Bridge.getPermissionStates on Android 13+)
+-keep @interface com.getcapacitor.annotation.** { *; }
+-keep @interface com.getcapacitor.PluginMethod { *; }
+-keep @interface com.getcapacitor.NativePlugin { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Keep Capacitor core plugin and bridge classes accessed via reflection or holding plugin annotations
+-keep class com.getcapacitor.PluginHandle { *; }
+-keep class com.getcapacitor.Plugin { *; }
+-keep class com.getcapacitor.PluginCall { *; }
+-keep class com.getcapacitor.PluginMethodHandle { *; }
+-keep class com.getcapacitor.PluginResult { *; }
+-keep class com.getcapacitor.JSObject { *; }
+-keep class com.getcapacitor.JSArray { *; }
+-keep class com.getcapacitor.MessageHandler { *; }
+-keep class com.getcapacitor.Bridge {
+    com.getcapacitor.MessageHandler msgHandler;
+}
+-keep class com.getcapacitor.CapacitorWebView { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Keep all Capacitor plugins, plugin methods, permission callbacks, and activity callbacks
+-keep @com.getcapacitor.annotation.CapacitorPlugin public class * { *; }
+-keep @com.getcapacitor.NativePlugin public class * { *; }
+-keep public class * extends com.getcapacitor.Plugin { *; }
+
+# @capgo/capacitor-updater does not declare consumerProguardFiles in its build.gradle
+-keep class ee.forgr.capacitor_updater.** { *; }
+-keep class androidx.webkit.WebViewFeature { *; }
+-keep class androidx.webkit.WebViewCompat { *; }
+
+# Keep AppWidgetProvider classes loaded via Class.forName by capacitor-widget-bridge
+-keep class com.iitcalendar.applet.DailyTimesWidgetProvider { *; }
+-keep class com.iitcalendar.applet.StatsWidgetProvider { *; }
