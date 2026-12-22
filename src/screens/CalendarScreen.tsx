@@ -33,7 +33,7 @@ import { SunDetails } from '../components/SunDetails';
 import { SunTimesCalculator } from '../lib/calendar/SunTimesCalculator';
 import { cn } from '../lib/utils';
 import { uposathaPositionInSeason, uposathasRemainingInSeason, uposathaSeason, getVassaDates, getUposathasForYear as getUposathasFromLib } from '../lib/calendar/uposathalib';
-import { useData } from '../DataContext';
+import { useData, resolveLocalizedText } from '../DataContext';
 import { COLOR_TOKENS } from '../theme/index'
 import { CardOrderModal, DEFAULT_CARD_ORDER } from '../components/CardOrderModal';
 import { Edit2, Settings as SettingsIcon } from 'lucide-react';
@@ -69,22 +69,17 @@ export function CalendarScreen({
   const [paliExpanded, setPaliExpanded] = React.useState(false);
   const [isEventsExpanded, setIsEventsExpanded] = React.useState(false);
   const [reflectionOffset, setReflectionOffset] = React.useState(0);
-  const [activeIITTab, setActiveIITTab] = React.useState<'si' | 'en'>(language === 'si' ? 'si' : 'en');
   const [showOrderModal, setShowOrderModal] = React.useState(false);
   const [isEraExpanded, setIsEraExpanded] = React.useState(false);
   const [isVassaExpanded, setIsVassaExpanded] = React.useState(false);
 
-  React.useEffect(() => {
-    setActiveIITTab(language === 'si' ? 'si' : 'en');
-  }, [language]);
-
   const filteredEvents = React.useMemo(() => {
+    const isActiveIITStudent = settings.userRole === 'monk' && settings.isIITStudent !== false;
     return firebaseEvents.filter(evt => {
-      if (!evt.language) return true;
-      if (settings.isIITStudent !== false) return true;
-      return false;
+      if (!evt.isIIT) return true;
+      return isActiveIITStudent;
     });
-  }, [firebaseEvents, settings.isIITStudent]);
+  }, [firebaseEvents, settings.userRole, settings.isIITStudent]);
 
   const monthDays = React.useMemo(() => {
     const start = startOfMonth(currentDate);
@@ -155,7 +150,7 @@ export function CalendarScreen({
     });
 
     return groups;
-  }, [selectedDate, settings.calendarType, firebaseEvents]);
+  }, [selectedDate, settings.calendarType, filteredEvents]);
 
   // ── Reflections Logic ───────────────────────────────────────────────────
   const reflection = React.useMemo(() => {
@@ -920,8 +915,9 @@ export function CalendarScreen({
                               });
 
                               const hasLanguageEvents = events.some(e => e.language);
+                              const preferredScheduleLang = language === 'si' ? 'si' : 'en';
                               const displayEvents = hasLanguageEvents
-                                ? sortedEvents.filter(e => e.language === activeIITTab)
+                                ? sortedEvents.filter(e => e.language === preferredScheduleLang)
                                 : sortedEvents;
 
                               return (
@@ -933,36 +929,9 @@ export function CalendarScreen({
                                         style={{ background: 'var(--accent)' }}
                                       />
                                       <span className="label-section leading-none opacity-60">
-                                        {groupName}
+                                        {resolveLocalizedText(events[0]?.categoryTitle || groupName, language)}
                                       </span>
                                     </div>
-
-                                    {hasLanguageEvents && (
-                                      <div className="flex bg-[color-mix(in_srgb,var(--accent-subtle)_80%,transparent)] p-0.5 rounded-xl border border-white/20">
-                                        <button
-                                          onClick={() => setActiveIITTab('si')}
-                                          className={cn(
-                                            "px-2.5 py-1 text-[10px] font-bold rounded-lg transition-all",
-                                            activeIITTab === 'si'
-                                              ? "shadow-sm bg-[var(--accent)] text-white"
-                                              : "opacity-60 text-[var(--text-primary)] hover:opacity-100"
-                                          )}
-                                        >
-                                          {t('settings.languages.si') || 'Sinhala'}
-                                        </button>
-                                        <button
-                                          onClick={() => setActiveIITTab('en')}
-                                          className={cn(
-                                            "px-2.5 py-1 text-[10px] font-bold rounded-lg transition-all",
-                                            activeIITTab === 'en'
-                                              ? "shadow-sm bg-[var(--accent)] text-white"
-                                              : "opacity-60 text-[var(--text-primary)] hover:opacity-100"
-                                          )}
-                                        >
-                                          {t('settings.languages.en') || 'English'}
-                                        </button>
-                                      </div>
-                                    )}
                                   </div>
 
                                   <div className="space-y-2">
@@ -985,7 +954,7 @@ export function CalendarScreen({
                                               className="text-sm font-bold"
                                               style={{ color: 'var(--accent)' }}
                                             >
-                                              {evt.event_name || evt.subject || evt.category}
+                                              {resolveLocalizedText(evt.event_name || evt.subject || evt.categoryTitle || evt.category, language)}
                                             </span>
                                           </div>
 

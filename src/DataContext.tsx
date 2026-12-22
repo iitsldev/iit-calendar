@@ -3,18 +3,28 @@ import { loadDataFile, updateDataFileInBackground } from './services/dataLoader'
 import eventsDataDefault from './data/events.json';
 import dhammapadaData from './data/dhammapada.json';
 
+export type LocalizedText = string | { en: string; [lang: string]: string | undefined };
+
+export function resolveLocalizedText(value: LocalizedText | undefined, language: string): string {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  return value[language] || value.en || Object.values(value).find(Boolean) || '';
+}
+
 export interface AppEvent {
   id?: string;
   category: string;
+  categoryTitle?: LocalizedText;
   calendar_type: string;
-  event_name?: string;
+  event_name?: LocalizedText;
   month?: number;
   day?: number;
   year?: number;
   day_of_week?: string;
   time?: string;
-  subject?: string;
+  subject?: LocalizedText;
   language?: string;
+  isIIT?: boolean;
 }
 
 export interface ReflectionLine {
@@ -54,15 +64,34 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Map events to the flat list expected by screens
   const events = React.useMemo(() => {
     const parsedEvents: AppEvent[] = [];
-    // Dynamically detect categories from rawEvents keys that are arrays
+    // Dynamically detect categories from rawEvents keys
     Object.keys(rawEvents).forEach(key => {
       if (['supported_calendar_types', 'version', 'calendar_name'].includes(key)) return;
 
-      const items = rawEvents[key];
-      if (Array.isArray(items)) {
+      const entry = rawEvents[key];
+
+      // New unified multi-language category object: { title?: LocalizedText, isIIT?: boolean, events: any[] }
+      if (entry && typeof entry === 'object' && !Array.isArray(entry) && Array.isArray(entry.events)) {
+        const categoryTitle: LocalizedText = entry.title ?? key.replace(/_/g, ' ');
+        const isIIT = typeof entry.isIIT === 'boolean' ? entry.isIIT : /(?:^|_)iit(?:_|$)/i.test(key);
+        entry.events.forEach((item: any, idx: number) => {
+          parsedEvents.push({
+            id: `${key}_${idx}`,
+            ...item,
+            category: key,
+            categoryTitle,
+            isIIT
+          });
+        });
+        return;
+      }
+
+      // Legacy plain array format
+      if (Array.isArray(entry)) {
         // Determine language prefix
         let language: string | undefined = undefined;
         let categoryName = key.replace(/_/g, ' ');
+        const isIIT = /(?:^|_)iit(?:_|$)/i.test(key);
 
         if (key.startsWith('sinhala_')) {
           language = 'si';
@@ -81,12 +110,13 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         }
 
-        items.forEach((item: any, idx: number) => {
+        entry.forEach((item: any, idx: number) => {
           parsedEvents.push({
             id: `${key}_${idx}`,
             ...item,
             category: categoryName,
-            language
+            language,
+            isIIT
           });
         });
       }

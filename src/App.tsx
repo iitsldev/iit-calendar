@@ -44,7 +44,7 @@ export default function App() {
     if (saved) {
       const parsed = JSON.parse(saved);
       // Ensure new settings have defaults
-      return {
+      const merged = {
         calendarType: 'srilanka',
         lat: 6.9271,
         lng: 79.8612,
@@ -63,6 +63,10 @@ export default function App() {
         updateChannel: 'stable',
         ...parsed
       };
+      if (merged.userRole === 'lay') {
+        merged.isIITStudent = false;
+      }
+      return merged;
     }
     return {
       calendarType: 'srilanka',
