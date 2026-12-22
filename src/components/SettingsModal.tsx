@@ -217,7 +217,7 @@ export function SettingsModal({
         maxWidth="xl"
         className="h-[85vh] max-h-[85vh] px-6 sm:px-8 py-6"
       >
-        <div className="flex-1 overflow-y-auto space-y-6 px-0 pr-1">
+        <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden space-y-6 px-0 pr-1">
 
                 {/* Backup & Restore Section */}
                 <section className="space-y-3 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -225,7 +225,7 @@ export function SettingsModal({
                   <p className="text-xs px-1" style={{ color: 'var(--text-secondary)' }}>
                     {t('settings.backup.desc') || 'Export your local settings, chanting history, and meditation stats to move them to another device, or import a previously saved backup file.'}
                   </p>
-                  <div className="flex gap-4 pt-1">
+                  <div className="flex flex-wrap gap-3 pt-1">
                     <button
                       onClick={handleExportData}
                       className="flex-grow py-3 px-4 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 border transition-all active:scale-95"
@@ -266,7 +266,14 @@ export function SettingsModal({
                     <LabeledSelect
                       label={t('settings.language')}
                       value={settings.language}
-                      onChange={(val) => onUpdate({ ...settings, language: val })}
+                      onChange={(val) => {
+                        const matchingScript = PALI_SCRIPTS.find(s => s.lang === val);
+                        onUpdate({
+                          ...settings,
+                          language: val,
+                          ...(matchingScript ? { paliScript: matchingScript.value } : {}),
+                        });
+                      }}
                       options={UI_LANGUAGES.map(lang => ({
                         value: lang.value,
                         label: lang.label,
@@ -327,10 +334,10 @@ export function SettingsModal({
 
                 {/* 2. Location & Timezone */}
                 <section className="space-y-3 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                     <SectionLabel icon={MapPin} inline>{t('settings.location')}</SectionLabel>
                     <button
-                      className="text-xs font-bold hover:underline shrink-0 text-right"
+                      className="ml-auto text-xs font-bold hover:underline text-right leading-snug max-w-full"
                       style={{ color: 'var(--accent)' }}
                       onClick={onGetLocation}
                     >
@@ -378,8 +385,8 @@ export function SettingsModal({
                         }}
                       >
                         <MapPin size="1.1em" className="mt-1 shrink-0" style={{ color: 'var(--accent)' }} />
-                        <div>
-                          <p className="text-xs leading-tight font-medium" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="min-w-0">
+                          <p className="text-xs leading-tight font-medium break-words" style={{ color: 'var(--text-secondary)' }}>
                             {settings.address}
                           </p>
                           <p className="text-xs mt-1 font-mono font-bold" style={{ color: 'var(--accent)' }}>
@@ -472,8 +479,8 @@ export function SettingsModal({
                 <section className="space-y-3 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
                   <SectionLabel icon={Bell}>{t('settings.alerts.title') || 'Alerts & Notifications'}</SectionLabel>
                   <div className="flex flex-col gap-4">
-                    <div className="flex justify-between items-center w-full">
-                      <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                    <div className="flex justify-between items-center gap-3 w-full">
+                      <span className="text-xs font-bold min-w-0" style={{ color: 'var(--text-secondary)' }}>
                         {t('settings.alerts.solarNoon') || 'Solar Noon Alert'}
                       </span>
                       <Toggle
@@ -489,8 +496,8 @@ export function SettingsModal({
                         className="space-y-4 pl-4 border-l-2 ml-1"
                         style={{ borderColor: 'var(--accent)' }}
                       >
-                        <div className="flex justify-between items-center w-full">
-                          <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="flex justify-between items-center gap-3 w-full">
+                          <span className="text-xs font-bold min-w-0" style={{ color: 'var(--text-secondary)' }}>
                             {t('settings.alerts.countdown') || 'Countdown alerts (5, 4, 3, 2, 1 min)'}
                           </span>
                           <Toggle
@@ -498,8 +505,8 @@ export function SettingsModal({
                             onToggle={() => onUpdate({ ...settings, noonMultiAlert: !settings.noonMultiAlert })}
                           />
                         </div>
-                        <div className="flex justify-between items-center w-full">
-                          <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="flex justify-between items-center gap-3 w-full">
+                          <span className="text-xs font-bold min-w-0" style={{ color: 'var(--text-secondary)' }}>
                             {t('settings.alerts.voice') || 'Voice announcements'}
                           </span>
                           <Toggle
@@ -508,11 +515,11 @@ export function SettingsModal({
                           />
                         </div>
                         <div className="space-y-2">
-                          <div className="flex justify-between items-center">
-                            <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                          <div className="flex justify-between items-center gap-2">
+                            <span className="text-xs font-bold min-w-0" style={{ color: 'var(--text-secondary)' }}>
                               {t('settings.alerts.safeOffset') || 'Safe Offset'}
                             </span>
-                            <span className="text-xs font-bold" style={{ color: 'var(--accent)' }}>
+                            <span className="text-xs font-bold shrink-0" style={{ color: 'var(--accent)' }}>
                               {settings.noonSafeOffset || 0} {t('settings.alerts.minEarly') || 'min early'}
                             </span>
                           </div>
@@ -529,8 +536,8 @@ export function SettingsModal({
                       </motion.div>
                     )}
 
-                    <div className="flex justify-between items-center w-full">
-                      <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                    <div className="flex justify-between items-center gap-3 w-full">
+                      <span className="text-xs font-bold min-w-0" style={{ color: 'var(--text-secondary)' }}>
                         {t('settings.alerts.dawn') || 'Dawn Alert'}
                       </span>
                       <Toggle
@@ -593,7 +600,7 @@ export function SettingsModal({
                   {settings.userRole === 'monk' && (
                     <div className="pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                       <div className="flex items-center justify-between gap-4">
-                        <div className="space-y-0.5">
+                        <div className="space-y-0.5 min-w-0">
                           <div className="text-xs font-bold flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                             <GraduationCap size={14} className="text-[var(--accent)]" />
                             <span>{t('settings.role.iitTitle') || 'IIT Student / Resident Monastic'}</span>
@@ -684,12 +691,12 @@ export function SettingsModal({
                               <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
                                 {t('settings.dawnCalc.sunAltitudeAngle') || 'Sun Altitude Angle:'} <strong style={{ color: 'var(--accent)' }}>{settings.dawnAngle?.toFixed(2) ?? 9.0}°</strong>
                               </span>
-                              <div className="flex gap-2">
+                              <div className="flex flex-wrap gap-2">
                                 <input 
                                   type="time" 
                                   value={calibratingTime}
                                   onChange={(e) => setCalibratingTime(e.target.value)}
-                                  className="flex-1 bg-[var(--bg-base)] border border-[var(--border-subtle)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)]"
+                                  className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-subtle)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)]"
                                 />
                                 <button 
                                   onClick={handleCalibrateDawn}
@@ -711,7 +718,7 @@ export function SettingsModal({
                           {isSelected && opt.id === 'offset' && (
                             <div className="px-4 py-3 bg-[var(--bg-card)] rounded-2xl flex flex-col gap-3 text-sm border border-[var(--border-subtle)]">
                               {/* Common method presets */}
-                              <div className="flex gap-2">
+                              <div className="flex flex-wrap gap-2">
                                 {[
                                   { id: 'nauyana', minutes: 30, label: t('settings.dawnMethods.nauyana') },
                                   { id: 'pa-auk', minutes: 40, label: t('settings.dawnMethods.pa-auk') },
@@ -735,11 +742,11 @@ export function SettingsModal({
                                 })}
                               </div>
                               {/* Custom time shift input */}
-                              <div className="flex items-center justify-between">
-                                <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-medium min-w-0" style={{ color: 'var(--text-secondary)' }}>
                                   {t('settings.dawnCalc.customMinutes') || 'Custom minutes before sunrise'}
                                 </span>
-                                <div className="flex items-center gap-1.5">
+                                <div className="flex items-center gap-1.5 shrink-0">
                                   <input 
                                     type="number" 
                                     min={0}
@@ -790,8 +797,8 @@ export function SettingsModal({
                 <section className="space-y-3 p-4 rounded-3xl border bg-[var(--bg-card-alt)]" style={{ borderColor: 'var(--border-subtle)' }}>
                   <SectionLabel icon={FileText}>{t('settings.legal.title')}</SectionLabel>
 
-                  <div className="flex items-center justify-between px-4 py-3 rounded-2xl border bg-[var(--bg-card)]" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <div className="pr-3">
+                  <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border bg-[var(--bg-card)]" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <div className="min-w-0">
                       <span className="text-xs font-bold block" style={{ color: 'var(--text-primary)' }}>
                         {t('settings.legal.analyticsLabel') || 'Share Anonymous Analytics'}
                       </span>
@@ -807,14 +814,14 @@ export function SettingsModal({
 
                   <button
                     onClick={() => setShowLegal(true)}
-                    className="w-full px-4 py-3 rounded-2xl text-xs font-bold flex items-center justify-between transition-all border"
+                    className="w-full px-4 py-3 rounded-2xl text-xs font-bold flex items-center justify-between gap-2 transition-all border"
                     style={{
                       backgroundColor: 'var(--bg-card)',
                       borderColor: 'var(--border-subtle)',
                       color: 'var(--text-primary)',
                     }}
                   >
-                    <div className="flex items-center gap-3 text-left">
+                    <div className="flex items-center gap-3 text-left min-w-0">
                       <Info size={16} className="text-[var(--accent)] shrink-0" />
                       <span className="text-left">{t('settings.legal.button')}</span>
                     </div>
@@ -839,7 +846,7 @@ export function SettingsModal({
 
 function SectionLabel({ children, icon: Icon, inline, centered }: { children: React.ReactNode; icon?: React.ComponentType<{ size?: number | string; className?: string; style?: React.CSSProperties }>; inline?: boolean; centered?: boolean }) {
   return (
-    <div className={cn("flex items-center gap-2", !inline && "mb-2", centered && "justify-center pt-2")}>
+    <div className={cn("flex items-center gap-2 min-w-0", !inline && "mb-2", centered && "justify-center pt-2")}>
       {Icon && (
         <div className="p-1.5 rounded-lg bg-[var(--accent-soft)] flex items-center justify-center shrink-0">
           <Icon size={15} style={{ color: 'var(--accent)' }} />

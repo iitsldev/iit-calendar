@@ -37,7 +37,7 @@ export function LabeledSelect({
   const selectedFontClass = selectedOption?.fontClass || (selectedOption?.lang ? `lang-font-${selectedOption.lang}` : undefined);
 
   return (
-    <div className={cn("w-full", className)}>
+    <div className={cn("w-full min-w-0", className)}>
       {label && (
         <label
           className="block text-[10px] font-black uppercase tracking-widest mb-3"
