@@ -32,8 +32,6 @@ import { useI18n } from '../hooks/useI18n';
 import { SunDetails } from '../components/SunDetails';
 import { SunTimesCalculator } from '../lib/calendar/SunTimesCalculator';
 import { cn } from '../lib/utils';
-import { convertPali, SCRIPTS } from '../services/conversionService';
-import { Script } from '../lib/pali-script';
 import { uposathaPositionInSeason, uposathasRemainingInSeason, uposathaSeason, getVassaDates, getUposathasForYear as getUposathasFromLib } from '../lib/calendar/uposathalib';
 import { useData } from '../DataContext';
 import { COLOR_TOKENS } from '../theme/index'
@@ -44,53 +42,6 @@ import { useUI } from '../UIContext';
 import { PaliText } from '../components/PaliText';
 
 const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-
-function convertPaliShort(scriptKey: string): string {
-  return SCRIPTS[scriptKey] || Script.RO;
-}
-
-function HtmlWithPali({ html, script, className, style }: { html: string; script: string; className?: string; style?: React.CSSProperties }) {
-  const [rendered, setRendered] = React.useState(html);
-  React.useEffect(() => {
-    let active = true;
-    (async () => {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(`<body>${html}</body>`, 'text/html');
-      const paliDivs = doc.querySelectorAll('.pali');
-      await Promise.all(
-        Array.from(paliDivs).map(async (div) => {
-          const textNodes: Text[] = [];
-          div.childNodes.forEach((node) => {
-            if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) {
-              textNodes.push(node as Text);
-            }
-          });
-          await Promise.all(
-            textNodes.map(async (textNode) => {
-              const original = textNode.textContent || '';
-              const converted = await convertPali(original, script);
-              const temp = doc.createElement('template');
-              temp.innerHTML = converted;
-              textNode.replaceWith(temp.content);
-            })
-          );
-        })
-      );
-      if (active) {
-        setRendered(doc.body.innerHTML);
-      }
-    })();
-    return () => { active = false; };
-  }, [html, script]);
-  return (
-    <div
-      className={cn("PT", className)}
-      style={style}
-      script={convertPaliShort(script)}
-      dangerouslySetInnerHTML={{ __html: rendered }}
-    />
-  );
-}
 
 export function CalendarScreen({
   settings,
@@ -208,7 +159,7 @@ export function CalendarScreen({
 
   // ── Reflections Logic ───────────────────────────────────────────────────
   const reflection = React.useMemo(() => {
-    if (!firebaseReflections.length) return { quote: '', author: '', source: '' };
+    if (!firebaseReflections.length) return { lines: [] as { pali: string; en: string }[], si: '', author: '', source: '' };
     const seed = selectedDate.getFullYear() * 10000 + (selectedDate.getMonth() + 1) * 100 + selectedDate.getDate();
     const baseIndex = seed % firebaseReflections.length;
     const index = (baseIndex + reflectionOffset) % firebaseReflections.length;
@@ -580,8 +531,8 @@ export function CalendarScreen({
                       }}
                     >
                       <div className="card-header">
-                        <CalendarIcon size={13} style={{ color: 'var(--accent)', opacity: 0.7 }} />
-                        <span className="label-eyebrow">
+                        <CalendarIcon size={16} style={{ color: 'var(--text-secondary)' }} />
+                        <span className="card-title">
                           {t('calendar.upcomingUposatha')}
                         </span>
                       </div>
@@ -682,8 +633,8 @@ export function CalendarScreen({
                         className="w-full flex items-center justify-between card-header cursor-pointer transition-colors hover:bg-[var(--surface-hover)]"
                       >
                         <div className="flex items-center gap-2">
-                          <CalendarIcon size={13} style={{ color: 'var(--accent)', opacity: 0.7 }} />
-                          <span className="label-eyebrow">
+                          <CalendarIcon size={16} style={{ color: 'var(--text-secondary)' }} />
+                          <span className="card-title">
                             {t('calendar.buddhistCalendar') || 'Buddhist Calendar'}
                           </span>
                         </div>
@@ -752,8 +703,8 @@ export function CalendarScreen({
                         className="w-full flex items-center justify-between card-header cursor-pointer transition-colors hover:bg-[var(--surface-hover)]"
                       >
                         <div className="flex items-center gap-2">
-                          <Moon size={13} style={{ color: 'var(--accent)', opacity: 0.7 }} />
-                          <span className="label-eyebrow">
+                          <Moon size={16} style={{ color: 'var(--text-secondary)' }} />
+                          <span className="card-title">
                             {t('calendar.buddhistEraProgress')}
                           </span>
                         </div>
@@ -889,8 +840,8 @@ export function CalendarScreen({
                         className="w-full flex items-center justify-between card-header cursor-pointer transition-colors hover:bg-[var(--surface-hover)]"
                       >
                         <div className="flex items-center gap-2">
-                          <BookOpen size={13} style={{ color: 'var(--accent)', opacity: 0.7 }} />
-                          <span className="label-eyebrow">
+                          <BookOpen size={16} style={{ color: 'var(--text-secondary)' }} />
+                          <span className="card-title">
                             {t('calendar.paliRecitation')}
                           </span>
                         </div>
@@ -935,8 +886,8 @@ export function CalendarScreen({
                         className="w-full flex items-center justify-between"
                       >
                         <div className="flex items-center gap-2">
-                          <CalendarIcon size={13} style={{ color: 'var(--accent)', opacity: 0.7 }} />
-                          <span className="label-eyebrow">
+                          <CalendarIcon size={16} style={{ color: 'var(--text-secondary)' }} />
+                          <span className="card-title">
                             {t('calendar.scheduleAndEvents')}
                           </span>
                         </div>
@@ -1071,12 +1022,53 @@ export function CalendarScreen({
                       <div className="flex justify-center mb-2">
                         <BookOpen size={24} style={{ color: 'var(--accent)' }} />
                       </div>
-                      <HtmlWithPali
-                        html={reflection.quote}
-                        script={settings.paliScript}
-                        className="font-serif text-xl leading-relaxed text-center"
-                        style={{ color: 'var(--accent)' }}
-                      />
+                      {language === 'si' && reflection.si ? (
+                        <div className="font-serif text-center px-1">
+                          <div className="space-y-1.5">
+                            {reflection.lines.map((line, idx) => (
+                              <PaliText
+                                key={idx}
+                                as="div"
+                                text={line.pali}
+                                script={settings.paliScript}
+                                className="text-xl font-medium leading-relaxed"
+                                style={{ color: 'var(--accent)' }}
+                              />
+                            ))}
+                          </div>
+                          <div
+                            className="border-t my-4"
+                            style={{ borderColor: 'var(--border)' }}
+                          />
+                          <div
+                            lang="si"
+                            className="text-sm sm:text-base font-normal italic leading-relaxed"
+                            style={{ color: 'var(--text-muted)' }}
+                          >
+                            {reflection.si}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="font-serif text-center px-1 space-y-4">
+                          {reflection.lines.map((line, idx) => (
+                            <div key={idx}>
+                              <PaliText
+                                as="div"
+                                text={line.pali}
+                                script={settings.paliScript}
+                                className="text-xl font-medium leading-relaxed"
+                                style={{ color: 'var(--accent)' }}
+                              />
+                              <div
+                                className="text-sm sm:text-base font-normal italic leading-relaxed mt-1"
+                                style={{ color: 'var(--text-muted)' }}
+                              >
+                                {line.en}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                       <div className="flex flex-col items-center gap-1">
                         <span className="text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
                           {reflection.author === "Buddha" ? "The Buddha" : reflection.author}

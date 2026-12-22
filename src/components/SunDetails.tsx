@@ -295,8 +295,8 @@ export function SunDetails({
         className="w-full flex items-center justify-between card-header cursor-pointer transition-colors hover:bg-[var(--surface-hover)]"
       >
         <div className="flex items-center gap-2">
-          <Clock size={13} style={{ color: 'var(--accent)', opacity: 0.7 }} />
-          <span className="label-eyebrow">{t('sun.solarEvents')}</span>
+          <Clock size={16} style={{ color: 'var(--text-secondary)' }} />
+          <span className="card-title">{t('sun.solarEvents')}</span>
         </div>
         <div 
           className={cn("p-1.5 rounded-full transition-transform duration-300", expanded && "rotate-180")}
