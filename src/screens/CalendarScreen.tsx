@@ -873,12 +873,12 @@ export function CalendarScreen({
                   return Object.keys(todaysEvents).length > 0 && (
                     <div
                       key="card-events"
-                      className="card space-y-4"
+                      className="card overflow-hidden !p-0 shadow-sm"
                       style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
                     >
                       <button
                         onClick={() => setIsEventsExpanded(!isEventsExpanded)}
-                        className="w-full flex items-center justify-between"
+                        className="w-full flex items-center justify-between card-header cursor-pointer transition-colors hover:bg-[var(--surface-hover)]"
                       >
                         <div className="flex items-center gap-2">
                           <CalendarIcon size={16} style={{ color: 'var(--text-secondary)' }} />
@@ -900,8 +900,9 @@ export function CalendarScreen({
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden space-y-6 pt-2"
+                            className="overflow-hidden"
                           >
+                            <div className="p-4 space-y-6">
                             {Object.entries(todaysEvents).map(([groupName, events]) => {
                               const sortedEvents = [...(events as any[])].sort((a, b) => {
                                 if (!a.time) return 1;
@@ -924,10 +925,6 @@ export function CalendarScreen({
                                 <div key={`event-group-${groupName}`} className="space-y-3">
                                   <div className="flex justify-between items-center w-full">
                                     <div className="flex items-center gap-2">
-                                      <div
-                                        className="w-1.5 h-1.5 rounded-full"
-                                        style={{ background: 'var(--accent)' }}
-                                      />
                                       <span className="label-section leading-none opacity-60">
                                         {resolveLocalizedText(events[0]?.categoryTitle || groupName, language)}
                                       </span>
@@ -973,6 +970,7 @@ export function CalendarScreen({
                                 </div>
                               );
                             })}
+                            </div>
                           </motion.div>
                         )}
                       </AnimatePresence>

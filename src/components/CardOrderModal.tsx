@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronUp, ChevronDown, GripVertical, Check } from 'lucide-react';
+import { ChevronUp, ChevronDown, Check } from 'lucide-react';
 import { useI18n } from '../hooks/useI18n';
 import { cn } from '../lib/utils';
 import { Modal } from './Modal';
@@ -70,18 +70,20 @@ export function CardOrderModal({
       onClose={onClose}
       title={t('calendar.reorderCards') || 'Reorder Cards'}
       maxWidth="lg"
+      className="p-5 sm:p-8"
     >
       <div className="flex flex-col h-full">
-        <div className="space-y-3 mb-6 pr-1 flex-grow">
+        <div className="space-y-2.5 sm:space-y-3 mb-5 sm:mb-6 flex-grow">
           {currentOrder.map((item, index) => {
             const isDisabled = item.startsWith('!');
             const cardId = isDisabled ? item.substring(1) : item;
+            const cardTitle = t(`calendar.cards.${cardId}`) || cardId;
             
             return (
               <div
                 key={cardId}
                 className={cn(
-                  "flex items-center gap-3 p-3 rounded-2xl border transition-opacity",
+                  "flex items-center gap-2.5 sm:gap-3 px-3 py-2.5 sm:p-3 rounded-2xl border transition-opacity",
                   isDisabled && "opacity-50"
                 )}
                 style={{
@@ -90,40 +92,47 @@ export function CardOrderModal({
                 }}
               >
                 <button
+                  type="button"
+                  aria-label={cardTitle}
+                  aria-pressed={!isDisabled}
                   onClick={() => toggleCard(index)}
                   className={cn(
-                    "w-8 h-8 rounded-xl flex items-center justify-center border-2 transition-all",
+                    "w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl flex items-center justify-center border-2 transition-all",
                     isDisabled 
                       ? "border-[var(--border-subtle)]" 
                       : "border-[var(--accent)] bg-[var(--accent)] text-[var(--bg-main)]"
                   )}
                 >
-                  {!isDisabled && <Check size={18} strokeWidth={3} />}
+                  {!isDisabled && <Check size={16} strokeWidth={3} />}
                 </button>
 
-                <div className="flex-grow flex items-center gap-3">
-                  <GripVertical size={20} className="opacity-20 shrink-0" />
-                  <span className="font-bold text-sm line-clamp-1" style={{ color: 'var(--text-primary)' }}>
-                    {t(`calendar.cards.${cardId}`) || cardId}
-                  </span>
-                </div>
+                <span
+                  className="flex-1 min-w-0 font-bold text-sm leading-snug break-words"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {cardTitle}
+                </span>
 
                 <div className="flex gap-1 shrink-0">
                   <button
+                    type="button"
+                    aria-label="Move up"
                     disabled={index === 0}
                     onClick={() => moveCard(index, 'up')}
-                    className="p-2 rounded-xl transition-all active:scale-90 disabled:opacity-10"
+                    className="p-1.5 sm:p-2 rounded-xl transition-all active:scale-90 disabled:opacity-10"
                     style={{ color: 'var(--accent)', backgroundColor: 'var(--bg-card)' }}
                   >
-                    <ChevronUp size={20} />
+                    <ChevronUp size={18} />
                   </button>
                   <button
+                    type="button"
+                    aria-label="Move down"
                     disabled={index === currentOrder.length - 1}
                     onClick={() => moveCard(index, 'down')}
-                    className="p-2 rounded-xl transition-all active:scale-90 disabled:opacity-10"
+                    className="p-1.5 sm:p-2 rounded-xl transition-all active:scale-90 disabled:opacity-10"
                     style={{ color: 'var(--accent)', backgroundColor: 'var(--bg-card)' }}
                   >
-                    <ChevronDown size={20} />
+                    <ChevronDown size={18} />
                   </button>
                 </div>
               </div>

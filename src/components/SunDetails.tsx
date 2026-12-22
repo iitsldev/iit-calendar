@@ -32,14 +32,18 @@ interface SunTimeItemProps {
 function SunTimeItem({ icon, label, time, color, hasBorder, active }: SunTimeItemProps) {
   return (
     <div className={cn(
-      "flex flex-col items-center gap-1.5 flex-1 transition-all duration-500",
-      hasBorder && "border-x border-slate-200/50 dark:border-slate-700/50",
-      active ? "scale-100" : "scale-110"
+      "flex flex-col items-center justify-between gap-1.5 min-w-0 px-1.5 sm:px-2 py-0.5 transition-all duration-300",
+      hasBorder && "border-x border-slate-200/50 dark:border-slate-700/50"
     )}>
-      <div className={cn("transition-transform duration-500", active && "scale-125 translate-y-[-4px]", color)}>{icon}</div>
-      <span className="text-sm font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">{label}</span>
-      <span className="text-base font-bold text-slate-800 dark:text-slate-200 tracking-tight"
-        style={{color: 'var(--accent)'}}>{time}
+      <div className={cn("shrink-0 transition-transform duration-300", active && "scale-110 -translate-y-0.5", color)}>{icon}</div>
+      <span className="flex-1 flex items-center justify-center w-full text-center text-xs sm:text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-normal sm:tracking-wider leading-tight break-words">
+        {label}
+      </span>
+      <span
+        className="shrink-0 text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 tracking-tight whitespace-nowrap tabular-nums"
+        style={{ color: 'var(--accent)' }}
+      >
+        {time}
       </span>
     </div>
   );
