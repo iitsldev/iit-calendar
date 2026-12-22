@@ -177,6 +177,7 @@
   /* ── UI Language font classes (Sans-Serif for interface language selection) ── */
   .lang-ui-en { font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif !important; }
   .lang-ui-vi { font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif !important; }
+  .lang-ui-ru { font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif !important; }
   .lang-ui-th { font-family: 'Noto Sans Thai', 'thai', sans-serif !important; }
   .lang-ui-si { font-family: 'sinhala-sans', 'Noto Sans Sinhala', sans-serif !important; }
   .lang-ui-my { font-family: 'Noto Sans Myanmar', 'myanmar', 'Pyidaungsu', sans-serif !important; }

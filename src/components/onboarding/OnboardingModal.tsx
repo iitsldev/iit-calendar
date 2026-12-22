@@ -39,6 +39,7 @@ const UI_LANG_CARDS = [
   { value: 'km', label: 'ខ្មែរ', subLabel: 'Khmer', lang: 'km', fontFamily: "'Noto Sans Khmer', 'khmer', sans-serif" },
   { value: 'lo', label: 'ລາວ', subLabel: 'Lao', lang: 'lo', fontFamily: "'lao-ui', 'lao', sans-serif" },
   { value: 'vi', label: 'Tiếng Việt', subLabel: 'Vietnamese', lang: 'vi', fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif" },
+  { value: 'ru', label: 'Русский', subLabel: 'Russian', lang: 'ru', fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif" },
 ] as const;
 
 const THEME_OPTIONS: Array<{

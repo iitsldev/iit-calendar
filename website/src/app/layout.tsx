@@ -114,7 +114,7 @@ const jsonLd = {
       publisher: {
         '@id': 'https://theravado.com/#organization',
       },
-      inLanguage: ['en', 'si', 'my', 'th', 'vi', 'km', 'lo'],
+      inLanguage: ['en', 'si', 'my', 'th', 'vi', 'km', 'lo', 'ru'],
     },
     {
       '@type': 'Organization',

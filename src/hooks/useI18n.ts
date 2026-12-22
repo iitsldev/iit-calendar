@@ -6,9 +6,10 @@ import si from '../i18n/si.json';
 import my from '../i18n/my.json';
 import km from '../i18n/km.json';
 import lo from '../i18n/lo.json';
+import ru from '../i18n/ru.json';
 
 const translations: Record<string, any> = {
-  en, vi, th, si, my, km, lo
+  en, vi, th, si, my, km, lo, ru
 };
 
 export const useI18n = () => {
