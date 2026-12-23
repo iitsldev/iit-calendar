@@ -173,12 +173,12 @@ const CSS_VARS = `
 
   /* ── UI Text (.UT) — Sans-Serif for maximum interface clarity ── */
   .UT[lang=en] { font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; }
-  .UT[lang=si], .UT[lang=si] * { font-family: 'sinhala-sans', 'Noto Sans Sinhala', sans-serif; line-height: 1.5rem; }
+  .UT[lang=si], .UT[lang=si] * { font-family: 'sinhala-sans', 'Noto Sans Sinhala', sans-serif; }
   .UT[lang=km], .UT[lang=km] * { font-family: 'Noto Sans Khmer', 'khmer', sans-serif; }
   .UT[lang=vi], .UT[lang=ch], .UT[lang=in], .UT[lang=es], .UT[lang=pt] { font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; }
   .UT[lang=hi], .UT[lang=hi] * { font-family: 'devanagari-sans', 'Noto Sans Devanagari', sans-serif; }
   .UT[lang=th], .UT[lang=th] * { font-family: 'Noto Sans Thai', 'thai', sans-serif; }
-  .UT[lang=lo], .UT[lang=lo] * { font-family: 'lao-ui', 'lao', sans-serif; font-size: 1.15rem; line-height: 1.5rem; }
+  .UT[lang=lo], .UT[lang=lo] * { font-family: 'lao-ui', 'lao', sans-serif; }
   .UT[lang=my], .UT[lang=my] * { font-family: 'Noto Sans Myanmar', 'myanmar', 'Pyidaungsu', sans-serif; }
 
   /* ── UI Language font classes (Sans-Serif for interface language selection) ── */

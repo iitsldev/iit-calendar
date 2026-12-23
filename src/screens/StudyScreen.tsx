@@ -392,42 +392,42 @@ export function StudyScreen() {
                 <div className={cn("glass-card rounded-[2.5rem] px-3 py-6 sm:p-10 flex flex-col items-center transition-colors shadow-sm", getModeColorClass())}>
 
                   {/* Mode Selector */}
-                  <div className="flex gap-1 mb-8 bg-[var(--bg-input)] p-1.5 rounded-full border border-[var(--border-subtle)] backdrop-blur-md w-full max-w-[360px] justify-between">
+                  <div className="flex gap-1 mb-8 bg-[var(--bg-input)] p-1.5 rounded-2xl border border-[var(--border-subtle)] backdrop-blur-md w-full max-w-[380px] items-stretch">
                     <button
                       onClick={() => switchMode('pomodoro')}
                       className={cn(
-                        "flex-1 py-2 px-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-tight flex items-center justify-center gap-1 transition-all min-w-0",
+                        "flex-1 py-2 px-1.5 rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight flex flex-col items-center justify-center gap-1 text-center transition-all min-w-0",
                         mode === 'pomodoro'
                           ? 'bg-white dark:bg-[#2c241c] text-[var(--accent)] shadow-sm font-bold'
                           : 'text-[var(--text-muted)] opacity-80 hover:opacity-100'
                       )}
                     >
                       <Timer className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">{t('study.pomodoro') || 'Work'}</span>
+                      <span className="leading-snug">{t('study.pomodoro') || 'Work'}</span>
                     </button>
                     <button
                       onClick={() => switchMode('shortBreak')}
                       className={cn(
-                        "flex-1 py-2 px-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-tight flex items-center justify-center gap-1 transition-all min-w-0",
+                        "flex-1 py-2 px-1.5 rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight flex flex-col items-center justify-center gap-1 text-center transition-all min-w-0",
                         mode === 'shortBreak'
                           ? 'bg-white dark:bg-[#2c241c] text-emerald-600 dark:text-emerald-400 shadow-sm font-bold'
                           : 'text-[var(--text-muted)] opacity-80 hover:opacity-100'
                       )}
                     >
                       <Coffee className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">{t('study.shortBreak') || 'Break'}</span>
+                      <span className="leading-snug">{t('study.shortBreak') || 'Break'}</span>
                     </button>
                     <button
                       onClick={() => switchMode('longBreak')}
                       className={cn(
-                        "flex-1 py-2 px-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-tight flex items-center justify-center gap-1 transition-all min-w-0",
+                        "flex-1 py-2 px-1.5 rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight flex flex-col items-center justify-center gap-1 text-center transition-all min-w-0",
                         mode === 'longBreak'
                           ? 'bg-white dark:bg-[#2c241c] text-indigo-600 dark:text-indigo-400 shadow-sm font-bold'
                           : 'text-[var(--text-muted)] opacity-80 hover:opacity-100'
                       )}
                     >
                       <Armchair className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">{t('study.longBreak') || 'Rest'}</span>
+                      <span className="leading-snug">{t('study.longBreak') || 'Rest'}</span>
                     </button>
                   </div>
 

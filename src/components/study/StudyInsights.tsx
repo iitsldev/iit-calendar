@@ -74,7 +74,7 @@ export function StudyInsights({ show, onClose, sessions, inline }: Props) {
                 {value}
               </div>
             </div>
-            <div className="text-[9px] font-bold uppercase tracking-wider leading-tight text-center w-full h-6 flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>{label}</div>
+            <div className="text-[9px] font-bold uppercase tracking-wider leading-snug text-center w-full min-h-6 flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>{label}</div>
           </div>
         ))}
       </div>
