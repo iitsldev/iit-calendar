@@ -36,6 +36,18 @@
     "accentColor": "#f59e0b"
   },
   {
+    "id": "bhikkhuni-patimokkha",
+    "file": "bhikkhuni-patimokkha.html",
+    "title": "Bhikkhunīpātimokkha Pāḷi",
+    "titleKey": "common.bhikkhuniPatimokkha",
+    "subtitle": "Pubbakaraṇādī vidhi & Pātimokkha",
+    "subtitleKey": "common.bhikkhuniPatimokkhaSubtitle",
+    "author": "IIT",
+    "coverImage": "/covers/bhikkhuni-patimokkha.png",
+    "coverColor": "linear-gradient(135deg, #9d174d 0%, #500724 55%, #1f0410 100%)",
+    "accentColor": "#f59e0b"
+  },
+  {
     "id": "patthana",
     "file": "patthana.html",
     "title": "Samanta Paṭṭhāna",
