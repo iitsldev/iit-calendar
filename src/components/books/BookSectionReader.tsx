@@ -16,6 +16,7 @@ interface BookSectionReaderProps {
   totalBookSections?: number;
   hasNextSection?: boolean;
   bookTitle?: string;
+  onOpenReference?: (targetId: string) => void;
 }
 
 interface SingleSectionProps {
@@ -43,122 +44,84 @@ export function ChapterSeparator() {
   );
 }
 
-const SingleSection = React.memo(function SingleSection({
-  section,
-  scriptKey,
-  searchTerm,
-  language,
-  tFor
-}: SingleSectionProps) {
-  const processedSectionHtml = useMemo(() => {
-    if (!section) return '';
-    let html = section.html;
+export function processBookSectionHtml(
+  rawHtml: string,
+  scriptKey: string,
+  searchTerm: string,
+  language: string,
+  tFor: (lang: string, key: string) => string
+): string {
+  let html = rawHtml;
 
-    // Chant notes should follow the active Pāḷi script, not the UI language.
-    const chantNoteLang = SCRIPT_TO_LANG[scriptKey] || language;
+  // Chant notes should follow the active Pāḷi script, not the UI language.
+  const chantNoteLang = SCRIPT_TO_LANG[scriptKey] || language;
 
-    // Process data-i18n-key attribute translations
-    html = html.replace(/<([a-z0-9]+)([^>]*?)data-i18n-key="([^"]+)"([^>]*?)>([\s\S]*?)<\/\1>/gi, (match, tag, beforeAttrs, key, afterAttrs, content) => {
-      const translated = tFor(chantNoteLang, key) || content;
-      return `<${tag}${beforeAttrs}data-i18n-key="${key}" data-no-transliterate="true"${afterAttrs}>${translated}</${tag}>`;
-    });
+  // Process data-i18n-key attribute translations
+  html = html.replace(/<([a-z0-9]+)([^>]*?)data-i18n-key="([^"]+)"([^>]*?)>([\s\S]*?)<\/\1>/gi, (match, tag, beforeAttrs, key, afterAttrs, content) => {
+    const translated = tFor(chantNoteLang, key) || content;
+    return `<${tag}${beforeAttrs}data-i18n-key="${key}" data-no-transliterate="true"${afterAttrs}>${translated}</${tag}>`;
+  });
 
-    if (scriptKey !== Script.RO) {
-      const tagRegex = /(<[^>]+>)/g;
-      const parts = html.split(tagRegex);
-      let skipTransliteration = false;
+  if (scriptKey !== Script.RO) {
+    const tagRegex = /(<[^>]+>)/g;
+    const parts = html.split(tagRegex);
+    let skipTransliteration = false;
 
-      html = parts.map((part, index) => {
-        if (index % 2 === 1) {
-          if (/data-no-transliterate="true"/i.test(part) || /class="[^"]*chant-note[^"]*"/i.test(part)) {
-            if (!part.startsWith('</')) {
-              skipTransliteration = true;
-            }
-          }
-          if (part.startsWith('</') && skipTransliteration) {
-            skipTransliteration = false;
-          }
-          return part;
-        } else {
-          if (skipTransliteration || !part.trim()) return part;
-          if (part.length === 1 && /[\s,.;:!?]/.test(part)) return part;
-
-          try {
-            const decodedPart = decodeHtmlEntities(part);
-            const baseScriptText = TextProcessor.convertFrom(decodedPart, Script.RO);
-            return TextProcessor.convert(baseScriptText, scriptKey);
-          } catch {
-            return part;
+    html = parts.map((part, index) => {
+      if (index % 2 === 1) {
+        if (/data-no-transliterate="true"/i.test(part) || /class="[^"]*chant-note[^"]*"/i.test(part)) {
+          if (!part.startsWith('</')) {
+            skipTransliteration = true;
           }
         }
-      }).join('');
-    }
+        if (part.startsWith('</') && skipTransliteration) {
+          skipTransliteration = false;
+        }
+        return part;
+      } else {
+        if (skipTransliteration || !part.trim()) return part;
+        if (part.length === 1 && /[\s,.;:!?]/.test(part)) return part;
 
-    if (searchTerm.trim() && searchTerm.length >= 2) {
-      let searchPattern = searchTerm;
-      if (scriptKey !== Script.RO && /^[a-zA-Zāīūṃṅñṭḍṇḷḥ\s,.'"-]+$/i.test(searchTerm)) {
         try {
-          const baseScriptText = TextProcessor.convertFrom(searchTerm, Script.RO);
-          searchPattern = TextProcessor.convert(baseScriptText, scriptKey);
-        } catch (e) {
-          console.error("Search term conversion failed", e);
+          const decodedPart = decodeHtmlEntities(part);
+          const baseScriptText = TextProcessor.convertFrom(decodedPart, Script.RO);
+          return TextProcessor.convert(baseScriptText, scriptKey);
+        } catch {
+          return part;
         }
       }
+    }).join('');
+  }
 
+  if (searchTerm.trim() && searchTerm.length >= 2) {
+    let searchPattern = searchTerm;
+    if (scriptKey !== Script.RO && /^[a-zA-Zāīūṃṅñṭḍṇḷḥ\s,.'"-]+$/i.test(searchTerm)) {
       try {
-        const diacriticPattern = buildDiacriticRegexPattern(searchPattern);
-        const regex = new RegExp(`(?![^<]*>)(${diacriticPattern})`, 'gi');
-        html = html.replace(regex, (match) => `<mark class="bg-amber-200 dark:bg-amber-500/40 text-slate-900 dark:text-white rounded px-0.5 ring-1 ring-amber-400/50 transition-all duration-300">${match}</mark>`);
-      } catch {
-        const escapedSearch = searchPattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(`(?![^<]*>)(${escapedSearch})`, 'gi');
-        html = html.replace(regex, (match) => `<mark class="bg-amber-200 dark:bg-amber-500/40 text-slate-900 dark:text-white rounded px-0.5 ring-1 ring-amber-400/50 transition-all duration-300">${match}</mark>`);
+        const baseScriptText = TextProcessor.convertFrom(searchTerm, Script.RO);
+        searchPattern = TextProcessor.convert(baseScriptText, scriptKey);
+      } catch (e) {
+        console.error("Search term conversion failed", e);
       }
     }
 
-    // Transform any <hr> tags into the decorative chapter separator
-    html = html.replace(/<hr\s*\/?>/gi, CHAPTER_SEPARATOR_HTML);
+    try {
+      const diacriticPattern = buildDiacriticRegexPattern(searchPattern);
+      const regex = new RegExp(`(?![^<]*>)(${diacriticPattern})`, 'gi');
+      html = html.replace(regex, (match) => `<mark class="bg-amber-200 dark:bg-amber-500/40 text-slate-900 dark:text-white rounded px-0.5 ring-1 ring-amber-400/50 transition-all duration-300">${match}</mark>`);
+    } catch {
+      const escapedSearch = searchPattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(?![^<]*>)(${escapedSearch})`, 'gi');
+      html = html.replace(regex, (match) => `<mark class="bg-amber-200 dark:bg-amber-500/40 text-slate-900 dark:text-white rounded px-0.5 ring-1 ring-amber-400/50 transition-all duration-300">${match}</mark>`);
+    }
+  }
 
-    return html;
-  }, [section, scriptKey, searchTerm, language, tFor]);
+  // Transform any <hr> tags into the decorative chapter separator
+  html = html.replace(/<hr\s*\/?>/gi, CHAPTER_SEPARATOR_HTML);
 
-  return (
-    <div
-      id={`section-container-${section.id}`}
-      data-section-id={section.id}
-      className="book-section-block relative"
-    >
-      <div
-        className="book-container prose prose-stone dark:prose-invert prose-p:leading-relaxed prose-headings:font-serif prose-headings:text-saffron dark:prose-headings:text-amber-500 max-w-none prose-a:text-saffron prose-strong:text-slate-900 dark:prose-strong:text-slate-100"
-        script={scriptKey}
-        dangerouslySetInnerHTML={{ __html: processedSectionHtml }}
-      />
-    </div>
-  );
-});
+  return html;
+}
 
-export function BookSectionReader({
-  sections,
-  selectedSection,
-  scriptKey,
-  searchTerm,
-  language,
-  t,
-  tFor,
-  contentRef,
-  totalBookSections,
-  hasNextSection,
-  bookTitle
-}: BookSectionReaderProps) {
-  const sectionsToRender = useMemo(() => {
-    if (sections && sections.length > 0) return sections;
-    if (selectedSection) return [selectedSection];
-    return [];
-  }, [sections, selectedSection]);
-
-  return (
-    <div ref={contentRef} className="book-content px-4 sm:px-8 mt-2 overflow-wrap-anywhere">
-      <style>{`
+export const BOOK_READER_STYLES = `
         .overflow-wrap-anywhere {
           overflow-wrap: anywhere;
           word-break: break-word;
@@ -208,15 +171,16 @@ export function BookSectionReader({
           color: var(--text-primary);
         }
         .book-container p {
-          margin-bottom: 0.6rem !important;
+          margin-bottom: 0.85rem !important;
           font-size: 1.1rem;
+          line-height: 1.8 !important;
         }
         .book-container li p {
-          margin-bottom: 0.35rem !important;
+          margin-bottom: 0.4rem !important;
         }
         .book-container p.gatha {
-          margin-bottom: 1.15rem !important;
-          line-height: 1.8 !important;
+          margin-bottom: 1.25rem !important;
+          line-height: 1.85 !important;
         }
         .book-container li p.gatha {
           margin-bottom: 0.65rem !important;
@@ -236,15 +200,97 @@ export function BookSectionReader({
         .book-container li {
           display: list-item !important;
           margin-bottom: 0.75rem !important;
+          font-size: 1.1rem;
+          line-height: 1.8 !important;
         }
         .book-container li::marker {
           font-weight: bold;
           color: var(--accent);
         }
+        .book-container a.sutta-ref {
+          color: var(--accent);
+          text-decoration: underline;
+          text-decoration-style: dotted;
+          text-underline-offset: 3px;
+          font-weight: 600;
+          cursor: pointer;
+          border-radius: 0.25rem;
+          transition: opacity 0.15s ease, background-color 0.15s ease;
+        }
+        .book-container a.sutta-ref:hover,
+        .book-container a.sutta-ref:active {
+          background-color: var(--accent-soft);
+          text-decoration-style: solid;
+        }
         mark {
           scroll-margin-top: 100px;
         }
-      `}</style>
+`;
+
+const SingleSection = React.memo(function SingleSection({
+  section,
+  scriptKey,
+  searchTerm,
+  language,
+  tFor
+}: SingleSectionProps) {
+  const processedSectionHtml = useMemo(() => {
+    if (!section) return '';
+    return processBookSectionHtml(section.html, scriptKey, searchTerm, language, tFor);
+  }, [section, scriptKey, searchTerm, language, tFor]);
+
+  return (
+    <div
+      id={`section-container-${section.id}`}
+      data-section-id={section.id}
+      className="book-section-block relative"
+    >
+      <div
+        className="book-container prose prose-stone dark:prose-invert prose-p:leading-relaxed prose-headings:font-serif prose-headings:text-saffron dark:prose-headings:text-amber-500 max-w-none prose-a:text-saffron prose-strong:text-slate-900 dark:prose-strong:text-slate-100"
+        script={scriptKey}
+        dangerouslySetInnerHTML={{ __html: processedSectionHtml }}
+      />
+    </div>
+  );
+});
+
+export function BookSectionReader({
+  sections,
+  selectedSection,
+  scriptKey,
+  searchTerm,
+  language,
+  t,
+  tFor,
+  contentRef,
+  totalBookSections,
+  hasNextSection,
+  bookTitle,
+  onOpenReference
+}: BookSectionReaderProps) {
+  const sectionsToRender = useMemo(() => {
+    if (sections && sections.length > 0) return sections;
+    if (selectedSection) return [selectedSection];
+    return [];
+  }, [sections, selectedSection]);
+
+  const handleContentClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const link = (e.target as HTMLElement)?.closest?.('a.sutta-ref, a[href^="#"]') as HTMLAnchorElement | null;
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#') && href.length > 1 && onOpenReference) {
+      e.preventDefault();
+      onOpenReference(decodeURIComponent(href.slice(1)));
+    }
+  };
+
+  return (
+    <div
+      ref={contentRef}
+      onClick={handleContentClick}
+      className="book-content px-4 sm:px-8 mt-2 overflow-wrap-anywhere"
+    >
+      <style>{BOOK_READER_STYLES}</style>
 
       {sectionsToRender.map((section, idx) => (
         <React.Fragment key={section.id}>

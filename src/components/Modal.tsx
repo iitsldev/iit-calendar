@@ -7,7 +7,7 @@ import { cn } from '../lib/utils';
 export interface ModalProps {
   show: boolean;
   onClose: () => void;
-  title?: string;
+  title?: React.ReactNode;
   icon?: React.ComponentType<{ size?: number; className?: string }>;
   children: React.ReactNode;
   maxWidth?: 'sm' | 'md' | 'lg' | 'xl';
@@ -82,16 +82,16 @@ export function Modal({
             onClick={(e) => e.stopPropagation()}
           >
             {title ? (
-              <div className="flex justify-between items-center mb-6 shrink-0">
-                <div className="flex items-center gap-3">
-                  {Icon && <Icon size={24} className="text-[var(--accent)]" />}
-                  <h2 className="font-serif text-2xl font-bold" style={{ color: 'var(--accent)' }}>
+              <div className="flex justify-between items-center gap-3 mb-6 shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  {Icon && <Icon size={24} className="text-[var(--accent)] shrink-0" />}
+                  <h2 className="font-serif text-2xl font-bold min-w-0" style={{ color: 'var(--accent)' }}>
                     {title}
                   </h2>
                 </div>
                 <button
                   onClick={onClose}
-                  className="p-2 rounded-full transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+                  className="p-2 rounded-full transition-colors hover:bg-black/5 dark:hover:bg-white/5 shrink-0"
                   style={{ color: 'var(--accent)' }}
                   aria-label="Close modal"
                 >

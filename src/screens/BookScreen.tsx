@@ -16,7 +16,9 @@ import {
   parseBookSearchIndex,
   getSearchResults,
   getBookTitle,
-  shouldSkipTopicsFirst
+  shouldSkipTopicsFirst,
+  extractBookReference,
+  BookReferenceTarget
 } from '../lib/bookUtils';
 import { BookshelfGrid } from '../components/books/BookshelfGrid';
 import { BookVolumeList } from '../components/books/BookVolumeList';
@@ -25,6 +27,7 @@ import { BookSectionReader } from '../components/books/BookSectionReader';
 import { BookControlBar } from '../components/books/BookControlBar';
 import { BookSearchSheet } from '../components/books/BookSearchSheet';
 import { BookTocSheet } from '../components/books/BookTocSheet';
+import { BookReferenceModal } from '../components/books/BookReferenceModal';
 import { PaliText } from '../components/PaliText';
 
 export type { BookItem, SearchResultItem };
@@ -44,6 +47,7 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
   const [loadedRange, setLoadedRange] = useState<{ start: number; end: number }>({ start: 0, end: 0 });
 
   const [showToc, setShowToc] = useState(false);
+  const [activeReference, setActiveReference] = useState<BookReferenceTarget | null>(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentMatchIndex, setCurrentMatchIndex] = useState(-1);
@@ -142,6 +146,7 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
   useEffect(() => {
     if (selectedBookId !== prevBookIdRef.current) {
       prevBookIdRef.current = selectedBookId;
+      setActiveReference(null);
       if (selectedBook && shouldSkipTopicsFirst(selectedBook) && selectedSectionId === null && parsedBook.allSections.length > 0) {
         const firstGroup = parsedBook.h1Groups[0];
         const firstSection = parsedBook.allSections[0];
@@ -272,7 +277,35 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
     };
 
     container.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
+    const handleOpenReference = (targetId: string) => {
+    const ref = extractBookReference(parsedBook, targetId);
+    if (ref) setActiveReference(ref);
+  };
+
+  const handleNavigateToReference = (ref: BookReferenceTarget) => {
+    setActiveReference(null);
+    const idx = parsedBook.allSections.findIndex(s => s.id === ref.sectionId);
+    const targetIdx = idx >= 0 ? idx : 0;
+    setSelectedH1Title(ref.h1Title);
+    setSelectedSectionId(ref.sectionId);
+
+    if (targetIdx >= loadedRange.start && targetIdx <= loadedRange.end) {
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToSection(ref.sectionId, 'smooth');
+      }
+    } else {
+      setLoadedRange({ start: targetIdx, end: targetIdx });
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToContainerTop('instant');
+      }
+    }
+  };
+
+  return () => {
       container.removeEventListener('scroll', onScroll);
     };
   }, [selectedSectionId, isActive]);
@@ -295,7 +328,35 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
       }
     }, 150);
 
-    return () => clearTimeout(timer);
+    const handleOpenReference = (targetId: string) => {
+    const ref = extractBookReference(parsedBook, targetId);
+    if (ref) setActiveReference(ref);
+  };
+
+  const handleNavigateToReference = (ref: BookReferenceTarget) => {
+    setActiveReference(null);
+    const idx = parsedBook.allSections.findIndex(s => s.id === ref.sectionId);
+    const targetIdx = idx >= 0 ? idx : 0;
+    setSelectedH1Title(ref.h1Title);
+    setSelectedSectionId(ref.sectionId);
+
+    if (targetIdx >= loadedRange.start && targetIdx <= loadedRange.end) {
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToSection(ref.sectionId, 'smooth');
+      }
+    } else {
+      setLoadedRange({ start: targetIdx, end: targetIdx });
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToContainerTop('instant');
+      }
+    }
+  };
+
+  return () => clearTimeout(timer);
   }, [loadedRange, selectedSectionId, parsedBook.allSections.length]);
 
   useEffect(() => {
@@ -330,7 +391,35 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
       }
     }, 100);
 
-    return () => clearTimeout(timer);
+    const handleOpenReference = (targetId: string) => {
+    const ref = extractBookReference(parsedBook, targetId);
+    if (ref) setActiveReference(ref);
+  };
+
+  const handleNavigateToReference = (ref: BookReferenceTarget) => {
+    setActiveReference(null);
+    const idx = parsedBook.allSections.findIndex(s => s.id === ref.sectionId);
+    const targetIdx = idx >= 0 ? idx : 0;
+    setSelectedH1Title(ref.h1Title);
+    setSelectedSectionId(ref.sectionId);
+
+    if (targetIdx >= loadedRange.start && targetIdx <= loadedRange.end) {
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToSection(ref.sectionId, 'smooth');
+      }
+    } else {
+      setLoadedRange({ start: targetIdx, end: targetIdx });
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToContainerTop('instant');
+      }
+    }
+  };
+
+  return () => clearTimeout(timer);
   }, [searchTerm, loadedSections, selectedSection]);
 
   const navigateMatch = (direction: 'next' | 'prev') => {
@@ -431,6 +520,34 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
     }
   };
 
+
+  const handleOpenReference = (targetId: string) => {
+    const ref = extractBookReference(parsedBook, targetId);
+    if (ref) setActiveReference(ref);
+  };
+
+  const handleNavigateToReference = (ref: BookReferenceTarget) => {
+    setActiveReference(null);
+    const idx = parsedBook.allSections.findIndex(s => s.id === ref.sectionId);
+    const targetIdx = idx >= 0 ? idx : 0;
+    setSelectedH1Title(ref.h1Title);
+    setSelectedSectionId(ref.sectionId);
+
+    if (targetIdx >= loadedRange.start && targetIdx <= loadedRange.end) {
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToSection(ref.sectionId, 'smooth');
+      }
+    } else {
+      setLoadedRange({ start: targetIdx, end: targetIdx });
+      if (ref.h3Id) {
+        scrollToId(ref.h3Id);
+      } else {
+        scrollToContainerTop('instant');
+      }
+    }
+  };
 
   return (
     <div className="flex flex-col min-h-full relative bg-[var(--bg-main)] text-slate-800 dark:text-slate-100 selection:bg-amber-500/20">
@@ -641,6 +758,7 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
             totalBookSections={parsedBook.allSections.length}
             hasNextSection={loadedRange.end < parsedBook.allSections.length - 1}
             bookTitle={selectedBook ? getBookTitle(selectedBook, t) : undefined}
+            onOpenReference={handleOpenReference}
           />
         )}
       </div>
@@ -735,6 +853,18 @@ export function BookScreen({ settings, isActive = true }: { settings: Settings; 
             }
           }
         }}
+        t={t}
+        tFor={tFor}
+      />
+
+      {/* Sutta Cross-Reference Reader Popup */}
+      <BookReferenceModal
+        reference={activeReference}
+        onClose={() => setActiveReference(null)}
+        onNavigateToReference={handleNavigateToReference}
+        onOpenReference={handleOpenReference}
+        scriptKey={scriptKey}
+        language={language}
         t={t}
         tFor={tFor}
       />

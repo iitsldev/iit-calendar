@@ -400,3 +400,67 @@ export function getBookSubtitle(book: BookItem, t: (key: any) => string): string
   }
   return book.subtitle || '';
 }
+
+export interface BookReferenceTarget {
+  targetId: string;
+  sectionId: string;
+  h1Title: string;
+  h3Id?: string;
+  title: string;
+  html: string;
+}
+
+export function extractBookReference(
+  parsedBook: ParsedBook,
+  targetId: string
+): BookReferenceTarget | null {
+  if (!targetId) return null;
+
+  // 1. Direct h2 section match
+  const directSection = parsedBook.allSections.find(s => s.id === targetId);
+  if (directSection) {
+    return {
+      targetId,
+      sectionId: directSection.id,
+      h1Title: directSection.h1Title,
+      title: directSection.h2Title,
+      html: directSection.html
+    };
+  }
+
+  // 2. Search within sections for matching h3 id
+  const escaped = targetId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const h3OpenRegex = new RegExp(`<h3\\b[^>]*\\bid="${escaped}"[^>]*>`, 'i');
+
+  for (const sec of parsedBook.allSections) {
+    const match = h3OpenRegex.exec(sec.html);
+    if (!match || match.index === undefined) continue;
+
+    const startIdx = match.index;
+    const afterOpen = startIdx + match[0].length;
+    const nextHeadingRegex = /<h[1-3]\b/gi;
+    nextHeadingRegex.lastIndex = afterOpen;
+    const nextMatch = nextHeadingRegex.exec(sec.html);
+    const endIdx = nextMatch ? nextMatch.index : sec.html.length;
+    const slice = sec.html.slice(startIdx, endIdx);
+
+    const h3Item = sec.h3Items.find(h => h.id === targetId);
+    let title = h3Item?.title || '';
+    if (!title) {
+      const closeIdx = slice.indexOf('</h3>');
+      const inner = closeIdx >= 0 ? slice.slice(match[0].length, closeIdx) : '';
+      title = decodeHtmlEntities(inner.replace(/<[^>]+>/g, '').trim());
+    }
+
+    return {
+      targetId,
+      sectionId: sec.id,
+      h1Title: sec.h1Title,
+      h3Id: targetId,
+      title,
+      html: slice
+    };
+  }
+
+  return null;
+}
