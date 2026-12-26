@@ -214,6 +214,13 @@ export function BookSectionReader({
         .book-container li p {
           margin-bottom: 0.35rem !important;
         }
+        .book-container p.gatha {
+          margin-bottom: 1.15rem !important;
+          line-height: 1.8 !important;
+        }
+        .book-container li p.gatha {
+          margin-bottom: 0.65rem !important;
+        }
         .book-container ol {
           list-style-type: decimal !important;
           padding-left: 2rem !important;
